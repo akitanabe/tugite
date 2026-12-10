@@ -5,7 +5,7 @@
 ## Ownership and inputs
 
 この共有 reference は impl-lead と impl-review のレビュー観点・適用条件・入力・指摘の扱いを所有する。
-実装、Parent QA、受入、commit、修正・統合は caller の責務であり、この reference は開始しない。
+実装、QA、受入、commit、修正・統合は caller の責務であり、この reference は開始しない。
 caller は Task Spec、目的・制約、base、AC、同じ immutable diff / evidence identity、surrounding context、QA baseline と起動理由を渡す。
 AGENTS.md の Test QA baseline を適用し、obligation、oracle、validation plane と最終判断は caller が所有する。reviewer は追加観測だけを返す。
 Unit Data は impl-lead の追加 context であり、impl-review に Unit 分解を要求しない。不足する根拠は不足として保持する。
@@ -31,7 +31,7 @@ mutation applicability と evidence generation は execution / QA owner の責�
 ## Writing review
 
 `writing-principles-reviewer` の観点で code の How、test の What、commit の Why、comment / DocBlock の Why Not と文書を確認する。
-対象に含む commit がある場合はその message を渡す。未コミット対象のために commit を作る必要はない。impl-lead は自身の Completion Gate で candidate commit を用意する。
+caller が未コミットのメッセージ案を指定した場合はその案を、対象に commit が含まれる場合は対象のメッセージを渡す。メッセージが供給されない場合は未観測として扱う。
 
 ## Observation and finding handling
 

@@ -184,11 +184,11 @@ reviewer には baseline と起動理由を既存の確認観点・周辺 contex
 `test-coverage-reviewer` は独立した要件・振る舞いに対する test coverage の不足を、`test-validity-reviewer` は変更した
 test artifact が意図した失敗を検出する妥当性を、caller が与えた scope 内で確認します。
 
-`impl-lead` で test artifact を追加・変更・削除する Unit は、consumer-specific な `test-acceptance-gate` に従い両 reviewer の
+`impl-lead` で test artifact を追加・変更・削除する Unit は、専用の `test-gate` に従い両 reviewer の
 観測と親の adjudication を受入前に必須とします。`test-verify` で同じ test artifact を変更する場合も、専用の
 `test-acceptance-gate` に従い両 reviewer の観測と direct owner の adjudication を受入前に必須とします。
 production-only / no-change は変更テスト受入の対象外です。`impl-review` は同じ changed-test 適用条件で両 reviewer を用い、受入や修正を行わず修正表を返します。その他の workflow は concrete risk に基づく任意の追加観測として reviewer を選択します。
 baseline self-QA、obligation、oracle、validation plane、最終 adjudication は route の QA owner が所有します。
-`impl-lead` では親、`test-verify` では direct owner が担い、共通 baseline は Unit / Parent QA hierarchy を要求しません。
+`impl-lead` では親、`test-verify` では direct owner が担い、共通 baseline は Unit / parent-worker hierarchy を要求しません。
 reviewer の Pass、Gunte check の結果、または文章の配置そのものを受入根拠にせず、applicable mutation
 evidence を含む QA owner evidence が不足する場合は accept せず `stop-incomplete` とします。

@@ -53,10 +53,10 @@
     "shared/skill/impl-lead/SKILL.md",
     "shared/skill/impl-plan/references/implementation-unit-design.md",
     "shared/skill/impl-lead/references/execution.md",
-    "shared/skill/impl-lead/references/parent-qa.md",
-    "shared/skill/impl-lead/references/test-acceptance-gate.md",
-    "shared/skill/impl-lead/references/risk-review.md",
-    "shared/skill/impl-lead/references/completion-gate.md",
+    "shared/skill/impl-lead/references/verification-gate.md",
+    "shared/skill/impl-lead/references/test-gate.md",
+    "shared/skill/impl-lead/references/risk-gate.md",
+    "shared/skill/impl-lead/references/writing-gate.md",
     "shared/skill/impl-lead/references/run-owned-lifecycle.md",
     "shared/skill/test-report/SKILL.md",
     "shared/skill/test-report/references/observation-and-diagnosis.md",
@@ -793,12 +793,12 @@
       "sha256": "9487aec627badd787e791beb5bf31076a90aacc49029b0f178996199c91b23d9"
     },
     {
-      "id": "repository-test-qa-route-boundary-df73c0d83acc",
-      "sha256": "f208ea5b933ab170d4584be7b8a8b1e398a4282da5cb32bb79c700a4bcb3ae92"
+      "id": "repository-test-qa-route-boundary-e0a665584cf9",
+      "sha256": "167e7ef3d955d99c4b36b1b8d565a5fe820be6edf7c3dd470a02aed0070f1a7a"
     },
     {
       "id": "public-workflow-codex-metadata",
-      "sha256": "307bbdd5043d45c194bae981c1c02f46a95bfe7865939cdb90af8148a4637155"
+      "sha256": "9762288ef5e37c1dcc236ac54099ca923042cd2327d6c6d2dfa1d4c9c0290653"
     },
     {
       "id": "public-workflow-claude-cursor-metadata",
@@ -1305,8 +1305,8 @@
       "sha256": "6cd3184d45a2ca49bbad95c0e17d9e7414e87b3bddaa06b9c88e349a84aa2c5f"
     },
     {
-      "id": "test-verify-baseline-parent-self-qa-2a1489151cb2",
-      "sha256": "bd3c92b2670b66dd4f34e48cfa78f17f08c1dbd1a550de471d31cc017828d8a1"
+      "id": "test-verify-baseline-parent-self-qa-067b09a20e21",
+      "sha256": "becd7e48545f98e22a57ef43893c1b3ce606425828a4d3f26cafd7b1f79e6654"
     },
     {
       "id": "test-verify-local-model-4822ace736c6",
@@ -1317,8 +1317,8 @@
       "sha256": "cda16e2fc694f50a84d4e6d1b696f88ec48f01e235862203155a229f537acfe5"
     },
     {
-      "id": "test-verify-consumer-boundary-2c4a8caff8c3",
-      "sha256": "2830fafeb09b7ac5d63ed17fbd0e3c2397f9b74b02b4af56a9bc188570937a76"
+      "id": "test-verify-consumer-boundary-fb5ed80ee080",
+      "sha256": "e1d388e61d781e6a272ad6eb941e39f224e628a37fb14b79255538c411740e7d"
     },
     {
       "id": "test-verify-invocation-identity-89e1808d8d8a",
@@ -1506,11 +1506,11 @@
     },
     {
       "id": "impl-lead-codex-fresh-risk-reviewer-invocation",
-      "sha256": "ac33427b8a1aa49331f2dc0130531514375ff5bb482a35594eb5b8ca3551cd47"
+      "sha256": "80484e434dcaa05ca9674ce560646b48850ed4d8919759cc0adb37be691f9417"
     },
     {
       "id": "impl-lead-codex-fresh-writing-reviewer-invocation",
-      "sha256": "314d2d2aab140029ab03a0d95e3e321f98a4d155300afd4b0f3a0b7b37e3d81e"
+      "sha256": "6fbf7ac50f8f952fc2a927cc6a426b3f69acd2d6ee710f7d46dd212e7f08096a"
     },
     {
       "id": "impl-lead-authority-blocking-f9f89e62a71d",
@@ -1529,48 +1529,24 @@
       "sha256": "c03004a4d811beaeea29e9cd819fd054a47a5e6c21a852874e52398cd68b5e24"
     },
     {
-      "id": "impl-lead-dispatch-integrity-49c227deba84",
-      "sha256": "76ca419e093a73c7ee1971b56e83fe95f108505217ebcc5546913b1d16729767"
+      "id": "impl-lead-dispatch-integrity-f6d6beda03f4",
+      "sha256": "acc0576a0d426ca22dc3eda294589264945f37284eb3ecc0fc2da5bac94693c7"
     },
     {
-      "id": "impl-lead-execution-ownership-44c1e53b4b64",
-      "sha256": "b89948c3d9892984c91b64d977cdf01d2686a81115cef6d62a69f741926f7399"
+      "id": "impl-lead-execution-ownership-da081276addd",
+      "sha256": "92162bf5453d792be64c0eb08a72de245ad0bb2a26107487a196707bab358944"
     },
     {
-      "id": "impl-lead-parent-qa-91915483584c",
-      "sha256": "679b4aeeb85132ee9bf14ab11e1f312ae80efa23f7e871c0645e346055cfadc0"
+      "id": "impl-lead-verification-gate-d75d9fcd45cb",
+      "sha256": "793771a011a22d1470f61043da4da37b200e1ad4a7a6468fcffb93e2b6ae8c42"
     },
     {
-      "id": "impl-lead-parent-qa-bmo-applicability-9cbe10556e15",
-      "sha256": "5e872f064589ffff3d3c94ba949ed5901a2a53e3c357648f62648dce1871bffd"
+      "id": "impl-lead-verification-gate-bmo-applicability-1f6ee02b366a",
+      "sha256": "6e5a4af7d9b1efdf77866cd15939df203d41fd3d3903e2843bc2ff76c1ea9e6e"
     },
     {
-      "id": "impl-lead-parent-qa-mutation-applicability-28a571bbe75b",
-      "sha256": "ef5db2c62760bc16e6f021b82205fd5d59bc6429610c27503d5dd0faddef39d0"
-    },
-    {
-      "id": "impl-lead-completion-gate-c7860db939d6",
-      "sha256": "92c725933214ecc7096c7a996ceab577dd7fce816609425b58a66058709dc2be"
-    },
-    {
-      "id": "impl-lead-completion-clean-fdffbe4fb757",
-      "sha256": "c84ba77193bd27c7068190dd520a35e2e4c9896a3137cc8cf6ad3af7426944d4"
-    },
-    {
-      "id": "impl-lead-completion-adjudication-6c78d91cfb35",
-      "sha256": "5e7461c473d193ee8fc3dc2c4792ab75517463f21173dfdadc438980d7d3cd31"
-    },
-    {
-      "id": "impl-lead-completion-rejected-025c49eb5f12",
-      "sha256": "05bc3695184e0b44b5e1181988f840038d4419e748e5a55b085a8508398c2cdf"
-    },
-    {
-      "id": "impl-lead-completion-snapshot-06caf152104d",
-      "sha256": "880ef7befbb8e5f1386b4026cdfd500437c3ab0ac932b12186eabe1f0d7dc6e8"
-    },
-    {
-      "id": "impl-lead-completion-message-owner-5ff6e3544a31",
-      "sha256": "c5f7627c95e10c20c6c339c80548ae7b22268e85213a0958d880124105627f9f"
+      "id": "impl-lead-verification-gate-mutation-applicability-fae57abd5ed0",
+      "sha256": "405de0cfa7837099f1b826209b13fa6837dd04206a788f474ce543cf1332a8da"
     },
     {
       "id": "impl-lead-final-verification-a7bdf3865161",
@@ -1633,64 +1609,56 @@
       "sha256": "778d8371ba48a3d40931f72028efeba4bfa584af9de5f99d2df33ee1da6758cd"
     },
     {
-      "id": "impl-lead-test-acceptance-policy-id-a1a23acb0ed5",
-      "sha256": "b1a14b72c129c84e5c83482a7e3eb996172e9c606a0d16b23a991163bd5fa649"
+      "id": "impl-lead-test-gate-policy-id-79713184304a",
+      "sha256": "e1e022feef7e139ece221be9efea5c05957513a884b7c8151c850768a6305179"
     },
     {
-      "id": "impl-lead-test-acceptance-lifecycle-ce2b1df24a5f",
-      "sha256": "35108823c200978ae7d21aff3b43e8b67ee886f9816b24f374e33b0ea5998c1d"
+      "id": "impl-lead-test-gate-applicability-c999258ef9b6",
+      "sha256": "8c20b55ebe60252b06472549b9247a22a4362d18681f53b67eb64ea92f814ca1"
     },
     {
-      "id": "impl-lead-test-acceptance-applicability-37b4b7abb790",
-      "sha256": "b09437ec20b0cd7e15e3ef9ee69121c97a2b54c98ad21c74a3ba9699ff1ff54e"
+      "id": "impl-lead-test-gate-test-only-1acd89affe45",
+      "sha256": "28d8c23f95b60a6dff2e4af6d372181a336b14b2e8c053797d6d4199b0dc64a6"
     },
     {
-      "id": "impl-lead-test-acceptance-test-only-74a56894e298",
-      "sha256": "64b82935d73c1275ce8dc90b060248c722c467e875862e6b0057131d2a59eaec"
+      "id": "impl-lead-test-gate-production-only-5f10f990208f",
+      "sha256": "37c53fb02c2a6cf330a8fd9388f7bf6184ff78c9e6ff9a30f064eb6f4f39a352"
     },
     {
-      "id": "impl-lead-test-acceptance-production-only-6259e463ab09",
-      "sha256": "70d68f83b0dd6efe45bf82ac89d60220bcfa6100741510631dbbcfea8bb4ecfe"
+      "id": "impl-lead-test-gate-reviewers-cd1c3ab5e028",
+      "sha256": "e480200fe27dc486b448a9c9c4d4fa48a200f98897275287f757e3babac9d5ee"
     },
     {
-      "id": "impl-lead-test-acceptance-reviewers-c83d11bc844f",
-      "sha256": "1fd6cd339b9eeeac9c83f5cf353c4c5cc250dafd8cf186027901d2fa58c52da9"
+      "id": "impl-lead-test-gate-snapshot-12d707a14194",
+      "sha256": "98988dca02c7253f30940cc43ab989fe36d9950efd7674f12b5c03c45fb776bc"
     },
     {
-      "id": "impl-lead-test-acceptance-snapshot-85de21404f51",
-      "sha256": "e0d7fb98871296e29c1fb65e72d0626d0fd8d54e5bc2b3ab3d25b37170755e98"
+      "id": "impl-lead-test-gate-reviewer-access-e84bb7a014f1",
+      "sha256": "42de0bf4ee01ddb8490e628912d84792aebc9f1515c0d516281e29926478f8fb"
     },
     {
-      "id": "impl-lead-test-acceptance-reviewer-access-987ecd306d67",
-      "sha256": "1280bad893392e334e4326edfe8c365a805b350aa7aaa3117254b5c936ec05a2"
+      "id": "impl-lead-test-gate-parent-ownership-c1f714313468",
+      "sha256": "908c082b15516158f4ef284d4b64fb5acee830c0314e41f8c215ffd05635e21b"
     },
     {
-      "id": "impl-lead-test-acceptance-parent-ownership-bd9a903e2dce",
-      "sha256": "0647e70561267068bf87d6e5212c49c2ce89b1f34dec1afa17a85fc9c5ab3cfc"
+      "id": "impl-lead-test-gate-correction-2a7341e9fbde",
+      "sha256": "7dfaca1f1e89834f9144f74dd7a8f780721947ebf17a993e4ca25afa4df637ad"
     },
     {
-      "id": "impl-lead-test-acceptance-correction-2fd0eda2ee21",
-      "sha256": "ac785f8e7d99783f3a8af3e26101da3d8229a1ebf9a40a9bb8f4bec54414714e"
+      "id": "impl-lead-test-gate-control-40014ae676e8",
+      "sha256": "0dfd1d842845cf29b46e46e8ce2613f60f28d9aece2473121d0614118b494a64"
     },
     {
-      "id": "impl-lead-test-acceptance-control-76a795983461",
-      "sha256": "7555708cdbbef13ebf8cbcd9e06ac9cea0abc54f6d49954f5d49cc6e3e6a78d7"
+      "id": "impl-lead-test-gate-control-5cdae5bcd716",
+      "sha256": "9a699d54326521c4f571253fd78aeeae7a1756b3b3f02f2779bdc4b7a0b92d42"
     },
     {
-      "id": "impl-lead-test-acceptance-control-c232085d92ee",
-      "sha256": "9d5dda38ab7d10875e3ec4ccf3f9fb22ed7f1d139cab5c81a33c8a67f7abfc87"
-    },
-    {
-      "id": "impl-lead-test-acceptance-control-c6c459cdf147",
-      "sha256": "99dbb0d77cf2c4c10a9965947068d7d95be8a9628a65ca72775d57f04b43a104"
-    },
-    {
-      "id": "impl-lead-test-acceptance-lifecycle-9df16ee09c77",
-      "sha256": "90edfe6381e98acbbeee674e46ecc14800c21b6e563fe60745692e4bdae66cd2"
+      "id": "impl-lead-test-gate-control-e4408874f7bb",
+      "sha256": "97c1ebd037d28cd34ed9cb629103bc9df9c4cab616216fad54356965137b1af7"
     },
     {
       "id": "impl-lead-codex-fresh-test-reviewer-invocation",
-      "sha256": "f4aa4ff07cfd99a38cef679a67f31d434ac150fcccf6e765cbc241738febcafb"
+      "sha256": "a7a224130d9745c7a4017dfbf4c225f11f13d432df36d3ab0e2bc5eee015c14e"
     },
     {
       "id": "impl-lead-plan-consumption-6067d6b04edf",
@@ -1698,19 +1666,39 @@
     },
     {
       "id": "impl-lead-test-counterexamples",
-      "sha256": "936170d9ec7dac32959948457adbabdf64b1da5cb3e93df2ba84ac98c41e6a6c"
+      "sha256": "b5cb348ba7c04a5997b8f682010f6b7434f16b1596071fb423eb9a012c714b89"
     },
     {
-      "id": "impl-lead-parent-qa-variant-directions-e3943807e679",
-      "sha256": "89c56787b367c4e164897e8c3dcfcde2eb20d65dcbca0eeedb4deaed9978b196"
+      "id": "impl-lead-verification-gate-variant-directions-12eb6710857e",
+      "sha256": "d6cfb0a89b6c7c778ee8a12c5dd542832e2f451128e11719ad333a5bf7767a5e"
     },
     {
-      "id": "impl-lead-parent-qa-variant-identity-c2a9a87be44c",
-      "sha256": "0b32732e497b2437738fb45040f99480829470ae1d0dbfd4e34305e9f2a81616"
+      "id": "impl-lead-verification-gate-variant-identity-3efa940494d9",
+      "sha256": "f0e5b8da1dcff93573bd90636edd1c22b3a27eec5e3f5b99be0de7d54b34f30a"
     },
     {
-      "id": "impl-lead-parent-qa-variant-restoration-bb92fd6116ed",
-      "sha256": "c7e08c1d19e175d8458b5deb3c3c84e4cdea993f7368a1fe8926d6d943392c41"
+      "id": "impl-lead-verification-gate-variant-restoration-8999564de668",
+      "sha256": "3eff132087e0f3206b2439753a1d6760ef4f3756d6dfa67619bb033ee3e23d8e"
+    },
+    {
+      "id": "impl-lead-unit-lifecycle-a2d9a389cda8",
+      "sha256": "7abb2a117e5675ed87f690ef98cf3fdef4d25468d779167d6fdfb4c569c2c346"
+    },
+    {
+      "id": "impl-lead-snapshot-integrity-aabc4dacbf0b",
+      "sha256": "7dd2b9de08ef9bcf883dd8877fbc68b70f254d732e28034a80cfd0de130b9f8b"
+    },
+    {
+      "id": "impl-lead-commit-closure-6b98a511d28d",
+      "sha256": "48e8679b13bb9d5486e5a501be17cc51321ad519be528d1e6c719f1f2fdae4c6"
+    },
+    {
+      "id": "impl-lead-writing-message-c95923194d4b",
+      "sha256": "c69dadb664f4682c2184bcab4d084e6037e68f3f3e66f4ccb5797100610f3e9b"
+    },
+    {
+      "id": "impl-lead-writing-correction-b4330f45584f",
+      "sha256": "d005bd92544008f4302528e4cb46844a6fbb53a073e6605ea0cf36350d3b197f"
     },
     {
       "id": "impl-plan-method-document",
@@ -3008,6 +2996,16 @@
     },
     {
       "kind": "span",
+      "id": "impl-lead-snapshot-integrity",
+      "path": "shared/skill/impl-lead/SKILL.md"
+    },
+    {
+      "kind": "span",
+      "id": "impl-lead-commit-closure",
+      "path": "shared/skill/impl-lead/SKILL.md"
+    },
+    {
+      "kind": "span",
       "id": "impl-lead-final-verification",
       "path": "shared/skill/impl-lead/SKILL.md"
     },
@@ -3053,28 +3051,33 @@
     },
     {
       "kind": "span",
-      "id": "impl-lead-parent-qa",
-      "path": "shared/skill/impl-lead/references/parent-qa.md"
+      "id": "impl-lead-verification-gate",
+      "path": "shared/skill/impl-lead/references/verification-gate.md"
     },
     {
       "kind": "span",
-      "id": "impl-lead-parent-qa-applicability",
-      "path": "shared/skill/impl-lead/references/parent-qa.md"
+      "id": "impl-lead-verification-gate-applicability",
+      "path": "shared/skill/impl-lead/references/verification-gate.md"
     },
     {
       "kind": "span",
-      "id": "impl-lead-test-acceptance-policy",
-      "path": "shared/skill/impl-lead/references/test-acceptance-gate.md"
+      "id": "impl-lead-test-gate-policy",
+      "path": "shared/skill/impl-lead/references/test-gate.md"
     },
     {
       "kind": "span",
-      "id": "impl-lead-test-acceptance-flow",
-      "path": "shared/skill/impl-lead/references/test-acceptance-gate.md"
+      "id": "impl-lead-test-gate-flow",
+      "path": "shared/skill/impl-lead/references/test-gate.md"
     },
     {
       "kind": "span",
-      "id": "impl-lead-completion-gate",
-      "path": "shared/skill/impl-lead/references/completion-gate.md"
+      "id": "impl-lead-writing-message",
+      "path": "shared/skill/impl-lead/references/writing-gate.md"
+    },
+    {
+      "kind": "span",
+      "id": "impl-lead-writing-correction",
+      "path": "shared/skill/impl-lead/references/writing-gate.md"
     },
     {
       "kind": "span",

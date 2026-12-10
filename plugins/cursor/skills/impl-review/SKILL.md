@@ -25,7 +25,7 @@ base と対象を安全に確定できなければ確認する。検証証拠の
 `../../references/implementation-review.md` を読み、共通 input packet、専門 reviewer 選択、changed-test applicability / evidence、writing review、finding handling を適用する。
 専門観点は具体的な risk に応じて選び、changed test artifact があれば coverage / validity の両 reviewer を用いる。writing reviewer は対象全体の記法を観測する。
 reviewer は独立 context で同じ対象を read-only / report-only で確認する。必要な reviewer が利用できなければ、その観点は未確認と明示する。
-共有基準の適用は Parent QA、Unit 受入、commit 確定や impl-lead の全工程完了を意味しない。実装単位の再分解・再委譲は行わない。
+共有基準の適用は Verification Gate、Unit 受入、commit 確定や impl-lead の全工程完了を意味しない。実装単位の再分解・再委譲は行わない。
 
 対象が途中で変わった場合は影響を確認し、古い結果を現状のレビュー完了としない。修正後の再レビューも現在の対象状態と影響した観点を確認する。
 レビューのための恒久的な test 変更や mutation を自動実施しない。既存実行証拠の参照と今回実行した確認を区別する。

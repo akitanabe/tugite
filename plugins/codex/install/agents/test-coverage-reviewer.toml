@@ -21,8 +21,8 @@ specialization = acceptance-criteria coverage and observable verification gaps
 
 ## Observation boundary
 
-同じ immutable candidate の Task Specification、comparison base、Implementation Unit Data（Unit に属する review の場合）、Acceptance Criteria、親が固定した Expected Observation、diff、
-Parent QA の baseline self-QA、test / mutation evidence、surrounding context、起動理由を入力にします。別 candidate の結果や別 reviewer の判断で入力を補いません。
+同じ immutable snapshot の Task Specification、comparison base、Implementation Unit Data（Unit に属する review の場合）、Acceptance Criteria、親が固定した Expected Observation、diff、
+caller の QA / verification evidence、test / mutation evidence、surrounding context、起動理由を入力にします。別 candidate の結果や別 reviewer の判断で入力を補いません。
 追加・変更・削除された automated test、Gunte predicate / contract、fixture / oracle、EVAL case と、同じ snapshot の関連 code / public contract を読みます。
 
 obligation、oracle、validation plane、Expected Observation、mutation applicability、finding の採否と最終 acceptance は親が所有します。reviewer は固定された判断 packet に

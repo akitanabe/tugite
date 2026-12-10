@@ -1,10 +1,10 @@
 <!-- Generated from shared/. Do not edit directly. -->
 
-# Parent QA
+# Verification Gate
 
 ## Identity and inputs
 
-Parent QA は direct / delegated の全 Unit に必須であり、親が acceptance oracle と最終裁定を所有する。親は Task Specification、comparison base、Acceptance Criteria、diff、evidence、surrounding context を固定し、同じ input variant 内で evidence identity を維持する。input variant が変わっても共通の parent oracle を維持する。
+Verification Gate は direct / delegated の全 Unit に必須であり、親が acceptance oracle と最終裁定を所有する。親は Task Specification、comparison base、Acceptance Criteria、diff、evidence、surrounding context を固定し、同じ input variant 内で evidence identity を維持する。input variant が変わっても共通の parent oracle を維持する。
 
 親は obligation、oracle、validation plane を確定し、reviewer の Pass や Implementer の report を Unit acceptance の根拠にしない。
 
@@ -24,6 +24,6 @@ mutation evidence は behavior、test、executable contract に applicable な�
 
 changed test artifact は normal、boundary、error / exception、side-effect failure の applicable case、observable What、oracle independence、削除・skip・弱体化、mock / stub leakage を確認する。Gunte predicate は empty / overbroad slice、decoy、custom parser、Gunte 自身の projection / serialization / drift 保証との重複を避ける。
 
-Parent QA は diff 全体について AC coverage、scope / exclude、responsibility boundary、dependencies、TDD evidence、side-effect safety、focused / related verification、baseline failure と未実行事項を一次確認する。missing evidence は reviewer で補わない。
+Verification Gate は diff 全体について AC coverage、scope / exclude、responsibility boundary、dependencies、TDD evidence、side-effect safety、focused / related verification、baseline failure と未実行事項を一次確認する。missing evidence は reviewer で補わない。
 
-Test Acceptance Gate は changed test artifact の追加観測であり、Parent QA を代替しない。obligation、oracle、validation plane、Expected Observation、necessary verification、mutation applicability と最終 adjudication は親が所有する。
+Test Gate は changed test artifact の追加観測であり、Verification Gate を代替しない。obligation、oracle、validation plane、Expected Observation、necessary verification、mutation applicability と最終 adjudication は親が所有する。

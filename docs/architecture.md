@@ -226,7 +226,7 @@ authorized repair if needed → bidirectional reconciliation
                                  → Completion Gate → final verification
 ```
 
-direct owner は repository Test QA baseline の obligation、common oracle、validation plane、final adjudication を履行する。test / fixture / oracle / executable test contract の変更には両 coverage / validity reviewer の観測と direct owner の採否を必要とし、production-only / no-change に既存テスト全体の再審査を要求しない。risk review は concrete risk の追加観測とし、変更テスト受入と重複させない。`impl-lead` の Parent QA phase、parent / worker hierarchy、Implementation Unit、Implementer delegation は導入しない。
+direct owner は repository Test QA baseline の obligation、common oracle、validation plane、final adjudication を履行する。test / fixture / oracle / executable test contract の変更には両 coverage / validity reviewer の観測と direct owner の採否を必要とし、production-only / no-change に既存テスト全体の再審査を要求しない。risk review は concrete risk の追加観測とし、変更テスト受入と重複させない。`impl-lead` の Verification Gate phase、parent / worker hierarchy、Implementation Unit、Implementer delegation は導入しない。
 
 baseline identity と failure disposition を維持し、test-side defect と production-side discrepancy を独立した要求根拠から区別する。PASS や一部修正だけを完了根拠にせず、要求と最終 Evidence の双方向照合を行う。no-change は変更レビューや空コミットなしで閉じる。変更ありでは immutable candidate snapshot に applicable gate と final verification を行い、commit authority がなければ base / exact diff / content identity を固定した uncommitted snapshot を使う。検証の成立と commit の実施を別々に報告する。
 
@@ -240,7 +240,7 @@ Unit の8 field と担当・route 等の実行計画情報を区別する。規�
 
 `impl-lead` は準備済み委譲文書を消費し、現時点の readiness / authority / state を確認して依存順に直列実行する。
 委譲計画が未作成の場合だけ impl-plan の責務を利用する。準備済み計画を無条件に再作成せず、前提不一致は明示して停止する。
-実際の dispatch、monitoring、clarification / correction、Parent QA、review、受入 gate、commit、最終検証、integration / closeout は impl-lead に残る。
+impl-lead が dispatch と monitoring を担い、各 Unit を Implementation → Verification Gate → Risk Gate（該当時）→ Test Gate（該当時）→ Writing Gate → Commit → Accepted の順で進める。Gate は未コミット Candidate Snapshot を観測し、修正の影響を受けた証拠だけを再確認する。Writing Gate に渡したメッセージと確認済み成果物を親が一つの commit に固定し、一致確認後に Accepted とする。run-wide final verification と integration / closeout は全 Unit の受入後に扱う。
 最初の実装・別 Unit・独立観測は fresh、同じ Unit の同じ担当の clarification / correction だけ continuation とする。
 
 ### explain-code と review-propose
