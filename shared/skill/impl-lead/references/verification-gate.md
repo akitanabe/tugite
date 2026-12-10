@@ -29,3 +29,32 @@ changed test artifact は normal、boundary、error / exception、side-effect fa
 Verification Gate は diff 全体について AC coverage、scope / exclude、responsibility boundary、dependencies、TDD evidence、side-effect safety、focused / related verification、baseline failure と未実行事項を一次確認する。missing evidence は reviewer で補わない。
 
 Test Gate は changed test artifact の追加観測であり、Verification Gate を代替しない。obligation、oracle、validation plane、Expected Observation、necessary verification、mutation applicability と最終 adjudication は親が所有する。
+
+## Transient Acceptance Verification
+
+<!-- @contract impl-lead-targeted-verification -->
+通常の検証で合意済み保証の証拠が十分なら、高度な検証は追加しない。必要な場合だけ、Unit の保証対象、既存証拠の不足と具体的リスクに合う手法を選ぶ。
+<!-- @/contract -->
+
+- Property-based Testing は入力の組み合わせに対する不変条件を確かめる。
+- Model-based Testing はモデルから導いた操作列・状態遷移で実装を確かめる。
+- Model Checking はモデルの状態空間で不変条件の破壊や矛盾を探す。実装の証拠として扱うには、観測に関係する状態・遷移・前提が実装と対応することを確かめる。
+- Mutation Testing は永続テストの検出漏れ・過剰制約を確かめる。適用判断と双方向の証拠は上記 Baseline self-QA に従う。
+
+<!-- @contract impl-lead-transient-verification -->
+一時検証は task-owned で安全に復元できる範囲で行い、上記の baseline identity、観測の妥当性、実行エラーの区別、終了経路ごとの復元確認を適用する。検証専用コード・モデル・変異・fixture・helper・スクリプト・dependency は Candidate Snapshot と deliverable に含めず、保証に必要な実装・永続テストの修正だけを反映する。復元が確認できなければ既存の停止境界に従う。判定不能な結果を成功の証拠にせず、必須証拠が不足する場合は通過させない。
+<!-- @/contract -->
+
+必要な証拠と裁定を保持する。例えば再現に必要なら入力・seed・操作列・モデルと実装の対応・反例を記録する。恒久基盤、mutation score 管理、永続台帳や固定報告 schema は要求しない。
+
+## Finding の裁定
+
+採用前に、観測と前提の妥当性、合意済みの要求・不変条件・責務・境界との関係を親が確認する。入力・操作・状態の正当性を独立した要求から判断する。不正状態でも実装が不変条件を破って作れるならその生成原因を修正する。検証モデルや前提だけが不正状態を作るなら検証を修正する。
+
+合意済み保証に欠陥があれば原因を修正し再検証する。合意済み保証の必須証拠不足、テストの見逃し・誤拒否には必要な検証・永続テストを改善する。保証対象外の変異や成立しない仮定のために実装・テストを足さない。guard、重複 validation、retry、抽象化、テストを追加する前に、既存構造の修正・削除で保証を回復できるか確認する。指標改善のためだけの追加、範囲外 refactoring、無条件な横展開は行わない。
+
+<!-- @contract impl-lead-report-scope-findings -->
+保証・検証範囲に不足がある可能性や範囲外の有意な問題は、内容と根拠を既存の完了報告へ残す。未確認の懸念は確認済み欠陥と区別し、合意済み保証の必須証拠不足と混同しない。これらの発見から保証・実装範囲や完了阻害条件を独断で追加しない。合意済み要求の成立に不可欠な authority 外の対応は既存 authority gap / incomplete boundary に従う。
+<!-- @/contract -->
+
+採用した修正は Unit Lifecycle の Implementation correction に戻し、Candidate Snapshot の更新と影響を受けた証拠・適用条件の再確認につなげる。

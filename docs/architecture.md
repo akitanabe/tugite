@@ -241,7 +241,8 @@ Unit の8 field と担当・route 等の実行計画情報を区別する。規�
 `impl-lead` は準備済み委譲文書を消費し、現時点の readiness / authority / state を確認して依存順に直列実行する。
 委譲計画が未作成の場合だけ impl-plan の責務を利用する。準備済み計画を無条件に再作成せず、前提不一致は明示して停止する。
 impl-lead が dispatch と monitoring を担い、各 Unit を Implementation → Verification Gate → Risk Gate（該当時）→ Test Gate（該当時）→ Writing Gate → Commit → Accepted の順で進める。Gate は未コミット Candidate Snapshot を観測し、修正の影響を受けた証拠だけを再確認する。Writing Gate に渡したメッセージと確認済み成果物を親が一つの commit に固定し、一致確認後に Accepted とする。run-wide final verification と integration / closeout は全 Unit の受入後に扱う。
-最初の実装・別 Unit・独立観測は fresh、同じ Unit の同じ担当の clarification / correction だけ continuation とする。
+初回実装・修正・再試行は fresh が既定で、引き継ぎにくい現在の状態を保持する必要と理由があるときだけ continuation を選ぶ。親が実行時の根拠と現在の状態を引き継ぎ、受け入れを裁定する。
+Verification Gate は通常の検証で証拠が足りないときに保証に応じた一時検証を選ぶ。検出事項は合意済み保証との関係から裁定し、範囲の不足の可能性や範囲外の問題は根拠付きで完了報告する。
 
 ### explain-code と review-propose
 

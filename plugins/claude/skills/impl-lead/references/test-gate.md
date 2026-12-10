@@ -47,7 +47,7 @@ Outcomes: `not-applicable`、`parent-adjudication-required`、または candidat
 
 親は両 reviewer の finding を evidence、AC、scope、risk と照合して `adopted`、`rejected`、`unresolved` に裁定する。material finding がないことや reviewer Pass だけを accept 根拠にしない。必要な evidence が十分で、adopted correction が完了し、acceptance を妨げる unresolved finding がない場合だけ `test-accepted` とする。
 
-adopted finding は通常の implementation correction として元 Implementer または適した fresh Implementer へ渡す。semantic な test correction を含められるため、Writing Gate の writing-only bounded correction には制限しない。変更後は Unit Lifecycle に従って影響する証拠と適用条件を再確認し、影響する coverage / validity goal を fresh reviewer に再観測させて親が再裁定する。
+adopted finding は通常の implementation correction として`execution.md` の dispatch / handoff に従って渡す。semantic な test correction を含められるため、Writing Gate の writing-only bounded correction には制限しない。変更後は Unit Lifecycle に従って影響する証拠と適用条件を再確認し、影響する coverage / validity goal を fresh reviewer に再観測させて親が再裁定する。
 
 AC、production behavior、scope、Unit responsibility の変更が必要な finding は gate 内で意味を再設計せず、既存の authority / incomplete boundary へ返す。input authority 内で閉じない、必要な evidence を得られない、同じ evidence で進展しない場合は `stop-incomplete` とする。
 

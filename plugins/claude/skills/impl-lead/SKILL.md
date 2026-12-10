@@ -95,7 +95,7 @@ final verification が Green の場合だけ、run-owned route では `reference
 
 `accepted` は全 Unit accepted、run-wide final verification Green、要求された integration が確認済みで、必須 external Action が verified `実行済み` または Human により明示的に不要化され、blocking authority gap がない場合だけ返す。必須 external Action が `未実行` または `結果不明` なら evidence / retention state を保持して `stop-incomplete` とする。`stop-incomplete` となった run の accepted commits は selected execution ref に保持し、部分 integration しない。
 
-conversation final report には Unit 状態、commit / branch / integration、Verification Gate / verification、Risk Gate の結果 / applicability、Test Gate の結果 / applicability、Writing Gate、external effect state、final verification、residual risk、cleanup / retention、blocking authority gap、report-only incidental finding を記す。固定 ledger や persistent report schema は作らない。
+conversation final report には Unit 状態、commit / branch / integration、Verification Gate / verification、Risk Gate の結果 / applicability、Test Gate の結果 / applicability、Writing Gate、external effect state、final verification、residual risk、cleanup / retention、blocking authority gap、report-only incidental finding を記す。Verification Gate で見つかった保証・検証範囲の不足の可能性と範囲外の有意な問題は、確認状態と根拠を添えてこの報告へ含める。固定 ledger や persistent report schema は作らない。
 
 ## Reference ownership
 

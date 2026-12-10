@@ -54,10 +54,10 @@ slice = "impl-lead-run-owned-route"
 pattern = "この reference は run-owned route を選択した場合だけ適用する。"
 applies_to = ["claude", "codex", "cursor"]
 
-[contracts.impl-lead-dispatch-integrity-f6d6beda03f4]
+[contracts.impl-lead-dispatch-integrity-890fe2fad581]
 kind = "requires"
 slice = "impl-lead-dispatch-integrity"
-pattern = "初回 dispatch では許可済み repository state と照合し、同じ Unit の correction では現在の Candidate Snapshot と許可された Unit-owned 差分に一致することを確認する。"
+pattern = "初回 dispatch と変更を残していない再試行では許可済み repository state と照合する。同じ Unit の correction や変更を引き継ぐ再試行では、現在の Candidate Snapshot と許可された Unit-owned 差分に一致することを確認する。"
 applies_to = ["claude", "codex", "cursor"]
 
 [contracts.impl-lead-execution-ownership-da081276addd]
@@ -327,4 +327,28 @@ slice = "impl-lead-writing-correction"
 pattern = '''採用した finding は observable behavior、scope、Unit responsibility、public contract、test semantics を変えない局所修正に限る。メッセージだけの修正は親が行い、成果物の writing-only correction は fresh `focused-implementer` に渡す。semantic な修正が必要なら writing-only として扱わず既存の authority / incomplete boundary へ返す。
 
 修正後は before / after の成果物とメッセージを照合し、採用事項に閉じた局所性、非 semantic 性、repository state、先行 Gate の適用条件と証拠の有効性を確認する。影響する証拠を再確認し、影響しない証拠は保持する。親がこれらを確認できる場合は writing reviewer を反復せず、更新された Candidate Snapshot とメッセージを確認済みとして Commit に渡す。確認できない場合は `stop-incomplete` とする。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-lead-fresh-dispatch-8a142b8b512c]
+kind = "requires"
+slice = "impl-lead-fresh-dispatch"
+pattern = '''初回実装・修正・再試行は fresh context を既定とする。continuation は同じ Unit の同じ担当が、実行中のプロセスなど安全に引き継ぎにくい現在の状態を保持する必要がある場合に限り、その状態と理由を親が記録する。同じ Unit というだけでは理由にならない。別 Unit・別責務・失効した前提・独立観測には fresh context を使う。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-lead-targeted-verification-be496b59eaca]
+kind = "requires"
+slice = "impl-lead-targeted-verification"
+pattern = '''通常の検証で合意済み保証の証拠が十分なら、高度な検証は追加しない。必要な場合だけ、Unit の保証対象、既存証拠の不足と具体的リスクに合う手法を選ぶ。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-lead-transient-verification-357d6d0bb0ea]
+kind = "requires"
+slice = "impl-lead-transient-verification"
+pattern = '''一時検証は task-owned で安全に復元できる範囲で行い、上記の baseline identity、観測の妥当性、実行エラーの区別、終了経路ごとの復元確認を適用する。検証専用コード・モデル・変異・fixture・helper・スクリプト・dependency は Candidate Snapshot と deliverable に含めず、保証に必要な実装・永続テストの修正だけを反映する。復元が確認できなければ既存の停止境界に従う。判定不能な結果を成功の証拠にせず、必須証拠が不足する場合は通過させない。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-lead-report-scope-findings-b9e1ab730c74]
+kind = "requires"
+slice = "impl-lead-report-scope-findings"
+pattern = '''保証・検証範囲に不足がある可能性や範囲外の有意な問題は、内容と根拠を既存の完了報告へ残す。未確認の懸念は確認済み欠陥と区別し、合意済み保証の必須証拠不足と混同しない。これらの発見から保証・実装範囲や完了阻害条件を独断で追加しない。合意済み要求の成立に不可欠な authority 外の対応は既存 authority gap / incomplete boundary に従う。'''
 applies_to = ["claude", "codex", "cursor"]

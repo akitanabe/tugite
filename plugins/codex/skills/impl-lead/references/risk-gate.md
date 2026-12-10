@@ -14,6 +14,6 @@ changed test artifact の通常の coverage / validity acceptance は `test-gate
 
 親は各 finding を 共有 reference の finding handling により `adopted`、`rejected`、`unresolved` へ裁定する。external Action の実行可否を変える unresolved risk は Action 前の blocking precondition とする。
 
-adopted finding は元 Implementer または boundary と correction に適した fresh Implementer へ渡し、変更後は Unit Lifecycle の correction に従い、影響する review goal だけを fresh reviewer に再観測させる。
+adopted finding は`execution.md` の dispatch / handoff に従って Implementation correction へ渡し、変更後は Unit Lifecycle の correction に従い、影響する review goal だけを fresh reviewer に再観測させる。
 
 受入を妨げる未解決リスクがないと親が裁定できる場合に通過する。unresolved finding は concrete risk と acceptance を変える expected evidence が残る間だけ追加観測または correction を選べる。input authority 内で閉じない、同じ evidence で進展しない、または要求成果を成立させるために input authority 外の material work を要する場合は `stop-incomplete` とする。要求成果と独立した input authority 外の finding は obligation に昇格させず final report に残す。

@@ -1529,8 +1529,8 @@
       "sha256": "c03004a4d811beaeea29e9cd819fd054a47a5e6c21a852874e52398cd68b5e24"
     },
     {
-      "id": "impl-lead-dispatch-integrity-f6d6beda03f4",
-      "sha256": "acc0576a0d426ca22dc3eda294589264945f37284eb3ecc0fc2da5bac94693c7"
+      "id": "impl-lead-dispatch-integrity-890fe2fad581",
+      "sha256": "4d2838101d646758f254ce55e43a1c581d50d34fbe7acde0a921cf6de279f682"
     },
     {
       "id": "impl-lead-execution-ownership-da081276addd",
@@ -1699,6 +1699,22 @@
     {
       "id": "impl-lead-writing-correction-b4330f45584f",
       "sha256": "d005bd92544008f4302528e4cb46844a6fbb53a073e6605ea0cf36350d3b197f"
+    },
+    {
+      "id": "impl-lead-fresh-dispatch-8a142b8b512c",
+      "sha256": "31b91d44ef3b75fc719d498c14f9ba682d8d3073210ce260d38f42c706305765"
+    },
+    {
+      "id": "impl-lead-targeted-verification-be496b59eaca",
+      "sha256": "7dee8ab5265cf34059a07725757f4b360ac19f536c8a5d5506b36a4cf559ec02"
+    },
+    {
+      "id": "impl-lead-transient-verification-357d6d0bb0ea",
+      "sha256": "b3b9a39d412f19c691bbc6ff40a7477a936eadf3c11f019d7da1ec1eda0bbf95"
+    },
+    {
+      "id": "impl-lead-report-scope-findings-b9e1ab730c74",
+      "sha256": "4d5045fd28a27bf20516fb12827e24d7dc5f9f7ad5287b88ac00048668cd821b"
     },
     {
       "id": "impl-plan-method-document",
@@ -3046,6 +3062,11 @@
     },
     {
       "kind": "span",
+      "id": "impl-lead-fresh-dispatch",
+      "path": "shared/skill/impl-lead/references/execution.md"
+    },
+    {
+      "kind": "span",
       "id": "impl-lead-monitoring",
       "path": "shared/skill/impl-lead/references/execution.md"
     },
@@ -3057,6 +3078,21 @@
     {
       "kind": "span",
       "id": "impl-lead-verification-gate-applicability",
+      "path": "shared/skill/impl-lead/references/verification-gate.md"
+    },
+    {
+      "kind": "span",
+      "id": "impl-lead-targeted-verification",
+      "path": "shared/skill/impl-lead/references/verification-gate.md"
+    },
+    {
+      "kind": "span",
+      "id": "impl-lead-transient-verification",
+      "path": "shared/skill/impl-lead/references/verification-gate.md"
+    },
+    {
+      "kind": "span",
+      "id": "impl-lead-report-scope-findings",
       "path": "shared/skill/impl-lead/references/verification-gate.md"
     },
     {

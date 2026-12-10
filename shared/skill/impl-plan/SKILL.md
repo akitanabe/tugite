@@ -81,7 +81,7 @@ residual design judgment、reasoning difficulty、誤った場合の rework と�
 
 担当、route、引き継ぐ context、実行順序・共有 surface の制約は Unit の意味 Data と分けて文書に示す。
 依存順の直列実行を計画し、semantic dependency と同一 file 等の共有による実行制約を混同しない。
-最初の実装と別 Unit・別責務・失効した前提・独立観測は fresh、同じ担当の同じ Unit 内の clarification / correction だけ continuation とする。
+実行時の fresh / continuation は `../impl-lead/references/execution.md` の dispatch 規定に従う。委譲文書は各 Unit を引き継ぐための context と前提を示す。
 この文書は予定であり、実際の起動、現時点の担当・環境の可用性、Writable Scope assignment、authority は impl-lead が実行時に確認する。
 
 ## 委譲文書と停止

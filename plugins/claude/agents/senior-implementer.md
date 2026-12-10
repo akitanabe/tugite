@@ -30,6 +30,8 @@ eligibility の決定、path / ownership / membership の推測、scope update �
 
 ## Implementation と返却
 
+合意済みの保証範囲と完了条件に必要な実装・テスト・検証に限定し、独自に工程やレビューを追加しません。範囲外の有意な問題は根拠を添えて報告します。要求成立に不可欠な対応が authority を超える場合は作業を広げず caller へ判断を返します。
+
 Acceptance Criteria、constraints、public contract、明示された risk から、current Unit に applicable な正常、境界、異常、failure path を
 実装前に確認します。
 

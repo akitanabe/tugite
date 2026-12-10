@@ -7,18 +7,20 @@
 ## Dispatch readiness
 
 <!-- @contract impl-lead-dispatch-integrity -->
-親は dependency が accepted または外部 precondition が満たされ、Unit の8 field、selected isolation、明示した Writable Scope assignment と target membership、verification environment が実行可能であることを確認する。dispatch 直前に current HEAD が expected accepted baseline と一致することを確認する。初回 dispatch では許可済み repository state と照合し、同じ Unit の correction では現在の Candidate Snapshot と許可された Unit-owned 差分に一致することを確認する。expected accepted baseline は最初の Unit では固定した run base、次の Unit では直前の accepted commit とする。他者所有の変更、未承認の変更、snapshot drift は許容しない。不足、不一致、または material repository / execution drift が結果を変える場合は dispatch せず `stop-incomplete` とする。
+親は dependency が accepted または外部 precondition が満たされ、Unit の8 field、selected isolation、明示した Writable Scope assignment と target membership、verification environment が実行可能であることを確認する。dispatch 直前に current HEAD が expected accepted baseline と一致することを確認する。初回 dispatch と変更を残していない再試行では許可済み repository state と照合する。同じ Unit の correction や変更を引き継ぐ再試行では、現在の Candidate Snapshot と許可された Unit-owned 差分に一致することを確認する。expected accepted baseline は最初の Unit では固定した run base、次の Unit では直前の accepted commit とする。他者所有の変更、未承認の変更、snapshot drift は許容しない。不足、不一致、または material repository / execution drift が結果を変える場合は dispatch せず `stop-incomplete` とする。
 <!-- @/contract -->
 
 準備済み委譲文書の route / tier / handoff を利用する。担当や環境が利用できない場合は相違を示し、黙って別の分担へ置き換えない。
 
-最初の実装は fresh context に渡す。同じ Implementer に clarification または現在の Unit 内 correction を続けさせる場合だけ continuation を使い、別 Unit、別責務、失効した前提、independent observation には fresh context を使う。
+<!-- @contract impl-lead-fresh-dispatch -->
+初回実装・修正・再試行は fresh context を既定とする。continuation は同じ Unit の同じ担当が、実行中のプロセスなど安全に引き継ぎにくい現在の状態を保持する必要がある場合に限り、その状態と理由を親が記録する。同じ Unit というだけでは理由にならない。別 Unit・別責務・失効した前提・独立観測には fresh context を使う。
+<!-- @/contract -->
 <!-- @only codex -->
 
 fresh Implementer を起動する場合は `fork_turns = "none"` を指定する。
 <!-- @/only -->
 
-handoff は Unit Data、base、必要な surrounding context、検証方法と、`../../../references/writable-scope.md` の Writable Scope Method に従って親が確定した assignment / target membership を含む。Implementer に assignment の推測や暗黙拡張をさせない。追加 region が Unit scope 内なら親が explicit assignment update と target membership を確定して再 handoff し、Unit scope の拡張を要するなら update せず `stop-incomplete` とする。
+fresh / continuation のどちらにも、元の Unit Data と指示、追加指示、base、現在の repository state / Candidate Snapshot、修正・再試行の対象と根拠、必要な surrounding context と検証条件を渡す。以前の判断は根拠を現状と照合してから利用する。handoff はさらに、`../../../references/writable-scope.md` の Writable Scope Method に従って親が確定した assignment / target membership を含む。実装方針、保証範囲、検証方法、finding の採否、受け入れは親が所有する。Implementer に assignment の推測や暗黙拡張をさせない。追加 region が Unit scope 内なら親が explicit assignment update と target membership を確定して再 handoff し、Unit scope の拡張を要するなら update せず `stop-incomplete` とする。
 
 Implementer は Red → Green → Refactor で外部から観測可能な振る舞いを実装し、正常、境界、異常、failure path、side effect の order / retry / partial failure / idempotency を applicable な範囲で検証する。meaningful Red が成立しない変更では failing test を捏造せず、pre-change evidence、理由、alternative verification を返す。commit は `impl-lead` 親が所有し、Implementer は commit しない。
 
