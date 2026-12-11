@@ -1,6 +1,6 @@
 ---
 name: "implementer"
-description: "親が正規化した Implementation Unit を実装する通常worker。明確で範囲の閉じた実装をTDDで完了し、判断と証跡を親へ返す。"
+description: "親が正規化した Implementation Unit を合意済みの範囲で実装・検証し、判断と証跡を親へ返す通常worker。"
 model: sonnet
 effort: high
 ---

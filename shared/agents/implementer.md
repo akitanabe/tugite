@@ -2,25 +2,25 @@
 name = "implementer"
 
 [claude]
-description = "親が正規化した Implementation Unit を実装する通常worker。明確で範囲の閉じた実装をTDDで完了し、判断と証跡を親へ返す。"
+description = "親が正規化した Implementation Unit を合意済みの範囲で実装・検証し、判断と証跡を親へ返す通常worker。"
 model = "sonnet"
 effort = "high"
 
 [codex]
-description = "Implement a clear, bounded Implementation Unit with TDD and return decisions and evidence to the parent."
+description = "Implement and verify a bounded Implementation Unit and return decisions and evidence to the parent."
 model = "gpt-6-luna"
 model_reasoning_effort = "xhigh"
 nickname_candidates = ["Implementer", "Builder", "TDD Worker"]
 
 [cursor]
-description = "親が正規化した Implementation Unit を実装する通常worker。明確で範囲の閉じた実装をTDDで完了し、判断と証跡を親へ返す。"
+description = "親が正規化した Implementation Unit を合意済みの範囲で実装・検証し、判断と証跡を親へ返す通常worker。"
 model = "composer-2.5"
 +++
 <!-- @only cursor -->
 ---
 name: implementer
 description: >-
-  親が正規化した Implementation Unit を実装する通常worker。明確で範囲の閉じた実装をTDDで完了し、判断と証跡を親へ返す。
+  親が正規化した Implementation Unit を合意済みの範囲で実装・検証し、判断と証跡を親へ返す通常worker。
 model: composer-2.5
 ---
 <!-- @/only -->
