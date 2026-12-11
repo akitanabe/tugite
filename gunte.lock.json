@@ -14,6 +14,7 @@
     "shared/VERSION",
     "shared/implementation-review.md",
     "shared/implementation-playbooks.md",
+    "shared/permanent-test-design.md",
     "shared/skill/impl-review/SKILL.md",
     "declarations/codex/skills/impl-review/openai.yaml",
     "shared/skill/impl-plan/SKILL.md",
@@ -55,7 +56,6 @@
     "shared/skill/impl-plan/references/implementation-unit-design.md",
     "shared/skill/impl-lead/references/execution.md",
     "shared/skill/impl-lead/references/verification-gate.md",
-    "shared/skill/impl-lead/references/test-gate.md",
     "shared/skill/impl-lead/references/risk-gate.md",
     "shared/skill/impl-lead/references/writing-gate.md",
     "shared/skill/impl-lead/references/run-owned-lifecycle.md",
@@ -182,12 +182,12 @@
       "sha256": "6da19e498e179b37c3fff0c5a0754b4d2c2fc373746b39ba2741333d21081339"
     },
     {
-      "id": "root-readme-risk-a73e9f61893d",
-      "sha256": "67116f5824db8495e8e3afa350e552383320b6c38f44ebc09f29f479c11d56bb"
+      "id": "root-readme-risk-02ac6e9a5516",
+      "sha256": "0d70405d10cf53308c206afa3c0adfbed4300304eb965415808b260897ba0d92"
     },
     {
-      "id": "readme-risk-directed-static-performance-reviewer-02a7e1e7d328",
-      "sha256": "8ed497dbf364ba0eb79a1eb8a2c7fe94355d7ab241eec6b587c94bc2da78c900"
+      "id": "readme-risk-directed-static-performance-reviewer-3c67aa33aa31",
+      "sha256": "c9b485a9fcd76d06c108da5c7dabac9618554a1aa47990d965cd019ffc87fbec"
     },
     {
       "id": "cursor-readme-local-requires-aae0052f5b5a",
@@ -794,8 +794,8 @@
       "sha256": "9487aec627badd787e791beb5bf31076a90aacc49029b0f178996199c91b23d9"
     },
     {
-      "id": "repository-test-qa-route-boundary-e0a665584cf9",
-      "sha256": "167e7ef3d955d99c4b36b1b8d565a5fe820be6edf7c3dd470a02aed0070f1a7a"
+      "id": "repository-test-qa-route-boundary-ffea1cd6bb6b",
+      "sha256": "e15d667f6a486038c17bfe4a067c8252b2ea406ce3cbc650be8df934f7ecd995"
     },
     {
       "id": "public-workflow-codex-metadata",
@@ -1610,64 +1610,8 @@
       "sha256": "778d8371ba48a3d40931f72028efeba4bfa584af9de5f99d2df33ee1da6758cd"
     },
     {
-      "id": "impl-lead-test-gate-policy-id-79713184304a",
-      "sha256": "e1e022feef7e139ece221be9efea5c05957513a884b7c8151c850768a6305179"
-    },
-    {
-      "id": "impl-lead-test-gate-applicability-c999258ef9b6",
-      "sha256": "8c20b55ebe60252b06472549b9247a22a4362d18681f53b67eb64ea92f814ca1"
-    },
-    {
-      "id": "impl-lead-test-gate-test-only-1acd89affe45",
-      "sha256": "28d8c23f95b60a6dff2e4af6d372181a336b14b2e8c053797d6d4199b0dc64a6"
-    },
-    {
-      "id": "impl-lead-test-gate-production-only-5f10f990208f",
-      "sha256": "37c53fb02c2a6cf330a8fd9388f7bf6184ff78c9e6ff9a30f064eb6f4f39a352"
-    },
-    {
-      "id": "impl-lead-test-gate-reviewers-cd1c3ab5e028",
-      "sha256": "e480200fe27dc486b448a9c9c4d4fa48a200f98897275287f757e3babac9d5ee"
-    },
-    {
-      "id": "impl-lead-test-gate-snapshot-12d707a14194",
-      "sha256": "98988dca02c7253f30940cc43ab989fe36d9950efd7674f12b5c03c45fb776bc"
-    },
-    {
-      "id": "impl-lead-test-gate-reviewer-access-e84bb7a014f1",
-      "sha256": "42de0bf4ee01ddb8490e628912d84792aebc9f1515c0d516281e29926478f8fb"
-    },
-    {
-      "id": "impl-lead-test-gate-parent-ownership-c1f714313468",
-      "sha256": "908c082b15516158f4ef284d4b64fb5acee830c0314e41f8c215ffd05635e21b"
-    },
-    {
-      "id": "impl-lead-test-gate-correction-2a7341e9fbde",
-      "sha256": "7dfaca1f1e89834f9144f74dd7a8f780721947ebf17a993e4ca25afa4df637ad"
-    },
-    {
-      "id": "impl-lead-test-gate-control-40014ae676e8",
-      "sha256": "0dfd1d842845cf29b46e46e8ce2613f60f28d9aece2473121d0614118b494a64"
-    },
-    {
-      "id": "impl-lead-test-gate-control-5cdae5bcd716",
-      "sha256": "9a699d54326521c4f571253fd78aeeae7a1756b3b3f02f2779bdc4b7a0b92d42"
-    },
-    {
-      "id": "impl-lead-test-gate-control-e4408874f7bb",
-      "sha256": "97c1ebd037d28cd34ed9cb629103bc9df9c4cab616216fad54356965137b1af7"
-    },
-    {
-      "id": "impl-lead-codex-fresh-test-reviewer-invocation",
-      "sha256": "a7a224130d9745c7a4017dfbf4c225f11f13d432df36d3ab0e2bc5eee015c14e"
-    },
-    {
       "id": "impl-lead-plan-consumption-6067d6b04edf",
       "sha256": "490d77c8d96591f95e5ff09bd4ad44e80c2961bc0edb61ffd3d84940dd2a8e7e"
-    },
-    {
-      "id": "impl-lead-test-counterexamples",
-      "sha256": "b5cb348ba7c04a5997b8f682010f6b7434f16b1596071fb423eb9a012c714b89"
     },
     {
       "id": "impl-lead-verification-gate-variant-directions-12eb6710857e",
@@ -1682,8 +1626,8 @@
       "sha256": "3eff132087e0f3206b2439753a1d6760ef4f3756d6dfa67619bb033ee3e23d8e"
     },
     {
-      "id": "impl-lead-unit-lifecycle-a2d9a389cda8",
-      "sha256": "7abb2a117e5675ed87f690ef98cf3fdef4d25468d779167d6fdfb4c569c2c346"
+      "id": "impl-lead-unit-lifecycle-e5f46d272977",
+      "sha256": "e14c702d959735c26628c38690742ea9a606ee062122c4a5ad06267282a757c4"
     },
     {
       "id": "impl-lead-snapshot-integrity-aabc4dacbf0b",
@@ -1732,6 +1676,18 @@
     {
       "id": "impl-lead-playbook-evidence-06e6ecf1ebb9",
       "sha256": "7d6b9cb666fa7bd838b323e1e76cd4c881388e040842fbce3f5584a46d03d753"
+    },
+    {
+      "id": "permanent-test-design-6914b72c2857",
+      "sha256": "9bad3e2ce1f1b37fa410c8b0af0d931a9b0da514527e24b30d26640b8a0099c0"
+    },
+    {
+      "id": "impl-lead-permanent-test-handoff-4c945d0d929d",
+      "sha256": "af07eb06b107864c85caf082a09deab8c862c12808552093f2cfbce9cc7db9f3"
+    },
+    {
+      "id": "impl-lead-verify-test-design-ee60bc274ebe",
+      "sha256": "345e0eb32bedc193c88f0876493c6e3f2807ab12dd2a506119715196d137be0e"
     },
     {
       "id": "impl-plan-method-document",
@@ -2080,6 +2036,11 @@
       "kind": "span",
       "id": "implementation-playbook-bug-fix-tdd",
       "path": "shared/implementation-playbooks.md"
+    },
+    {
+      "kind": "span",
+      "id": "permanent-test-design",
+      "path": "shared/permanent-test-design.md"
     },
     {
       "kind": "span",
@@ -3108,6 +3069,11 @@
     },
     {
       "kind": "span",
+      "id": "impl-lead-permanent-test-handoff",
+      "path": "shared/skill/impl-lead/references/execution.md"
+    },
+    {
+      "kind": "span",
       "id": "impl-lead-monitoring",
       "path": "shared/skill/impl-lead/references/execution.md"
     },
@@ -3128,6 +3094,11 @@
     },
     {
       "kind": "span",
+      "id": "impl-lead-verify-test-design",
+      "path": "shared/skill/impl-lead/references/verification-gate.md"
+    },
+    {
+      "kind": "span",
       "id": "impl-lead-targeted-verification",
       "path": "shared/skill/impl-lead/references/verification-gate.md"
     },
@@ -3140,16 +3111,6 @@
       "kind": "span",
       "id": "impl-lead-report-scope-findings",
       "path": "shared/skill/impl-lead/references/verification-gate.md"
-    },
-    {
-      "kind": "span",
-      "id": "impl-lead-test-gate-policy",
-      "path": "shared/skill/impl-lead/references/test-gate.md"
-    },
-    {
-      "kind": "span",
-      "id": "impl-lead-test-gate-flow",
-      "path": "shared/skill/impl-lead/references/test-gate.md"
     },
     {
       "kind": "span",

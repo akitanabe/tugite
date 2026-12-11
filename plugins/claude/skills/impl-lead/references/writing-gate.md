@@ -12,7 +12,7 @@ Writing Gate は全 Unit 必須の writing-only 確認である。親が finding
 
 ### writing-review-control
 
-Trigger: Verification Gate と applicable Risk Gate / Test Gate が通過し、Candidate Snapshot とコミットメッセージ案が固定されている。
+Trigger: Verification Gate と applicable Risk Gate が通過し、Candidate Snapshot とコミットメッセージ案が固定されている。
 
 Inputs: Unit Data、expected accepted baseline、Candidate Snapshot、コミットメッセージ案、AC、verification evidence、先行 Gate の結果 / applicability、repository state。
 

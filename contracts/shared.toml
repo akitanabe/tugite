@@ -148,16 +148,16 @@ slice = "root-readme-title"
 pattern = "# Tugite"
 applies_to = ["root-readme"]
 
-[contracts.root-readme-risk-a73e9f61893d]
+[contracts.root-readme-risk-02ac6e9a5516]
 kind = "requires"
 slice = "root-readme-risk"
-pattern = "レビュー担当は `plan-adversarial-reviewer`、`responsibility-boundary-reviewer`、`test-coverage-reviewer`、`test-validity-reviewer`、`over-engineering-reviewer`、`security-side-effect-reviewer`、`static-performance-reviewer`、`writing-principles-reviewer` です。`impl-lead` でテストを追加・変更・削除する実装単位は、coverage と validity の両レビューを受けてから親が受け入れを裁定します。`impl-review` でも変更テストには両レビューを適用し、修正候補として返します。その他の作業手順の起動条件は各 workflow に従い、`writing-principles-reviewer` は作業終了時の最終文章レビューに使います。"
+pattern = "レビュー担当は `plan-adversarial-reviewer`、`responsibility-boundary-reviewer`、`test-coverage-reviewer`、`test-validity-reviewer`、`over-engineering-reviewer`、`security-side-effect-reviewer`、`static-performance-reviewer`、`writing-principles-reviewer` です。`impl-lead` では親が Verification Gate で受入証拠と変更した恒久テストを別々に裁定します。`impl-review` でも変更テストには両レビューを適用し、修正候補として返します。その他の作業手順の起動条件は各 workflow に従い、`writing-principles-reviewer` は作業終了時の最終文章レビューに使います。"
 applies_to = ["root-readme"]
 
-[contracts.readme-risk-directed-static-performance-reviewer-02a7e1e7d328]
+[contracts.readme-risk-directed-static-performance-reviewer-3c67aa33aa31]
 kind = "requires"
 slice = "readme-risk-directed-static-performance-reviewer"
-pattern = "レビュー担当は `plan-adversarial-reviewer`、`responsibility-boundary-reviewer`、`test-coverage-reviewer`、`test-validity-reviewer`、`over-engineering-reviewer`、`security-side-effect-reviewer`、`static-performance-reviewer`、`writing-principles-reviewer` です。`impl-lead` でテストを追加・変更・削除する実装単位は、coverage と validity の両レビューを受けてから親が受け入れを裁定します。`impl-review` でも変更テストには両レビューを適用し、修正候補として返します。その他の作業手順の起動条件は各 workflow に従い、`writing-principles-reviewer` は作業終了時の最終文章レビューに使います。"
+pattern = "レビュー担当は `plan-adversarial-reviewer`、`responsibility-boundary-reviewer`、`test-coverage-reviewer`、`test-validity-reviewer`、`over-engineering-reviewer`、`security-side-effect-reviewer`、`static-performance-reviewer`、`writing-principles-reviewer` です。`impl-lead` では親が Verification Gate で受入証拠と変更した恒久テストを別々に裁定します。`impl-review` でも変更テストには両レビューを適用し、修正候補として返します。その他の作業手順の起動条件は各 workflow に従い、`writing-principles-reviewer` は作業終了時の最終文章レビューに使います。"
 applies_to = ["claude", "codex", "cursor"]
 
 [contracts.cursor-readme-local-requires-aae0052f5b5a]
@@ -1171,11 +1171,11 @@ slice = "human-facing-projection-noflow"
 pattern = "固定 Procedure、Programmatic Flow、辞書置換器、読みやすさ validator、score、固定 schema は追加しません。"
 applies_to = ["claude", "codex", "cursor"]
 
-[contracts.repository-test-qa-route-boundary-e0a665584cf9]
+[contracts.repository-test-qa-route-boundary-ffea1cd6bb6b]
 kind = "requires"
 slice = "repository-test-qa-route-boundary"
-pattern = '''`impl-lead` で test artifact を追加・変更・削除する Unit は、専用の `test-gate` に従い両 reviewer の
-観測と親の adjudication を受入前に必須とします。`test-verify` で同じ test artifact を変更する場合も、専用の
+pattern = '''`impl-lead` では親が Verification Gate で受入証拠と変更した恒久テストを裁定し、恒久テストには共通の `shared/permanent-test-design.md` を適用します。
+`test-verify` で test artifact を追加・変更・削除する場合は、専用の
 `test-acceptance-gate` に従い両 reviewer の観測と direct owner の adjudication を受入前に必須とします。
 production-only / no-change は変更テスト受入の対象外です。`impl-review` は同じ changed-test 適用条件で両 reviewer を用い、受入や修正を行わず修正表を返します。その他の workflow は concrete risk に基づく任意の追加観測として reviewer を選択します。
 baseline self-QA、obligation、oracle、validation plane、最終 adjudication は route の QA owner が所有します。
