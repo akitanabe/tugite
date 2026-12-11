@@ -3,7 +3,7 @@
 ## Ownership and inputs
 
 この共有 reference は impl-lead と impl-review のレビュー観点・適用条件・入力・指摘の扱いを所有する。
-実装、Parent QA、受入、commit、修正・統合は caller の責務であり、この reference は開始しない。
+実装、QA、受入、commit、修正・統合は caller の責務であり、この reference は開始しない。
 caller は Task Spec、目的・制約、base、AC、同じ immutable diff / evidence identity、surrounding context、QA baseline と起動理由を渡す。
 AGENTS.md の Test QA baseline を適用し、obligation、oracle、validation plane と最終判断は caller が所有する。reviewer は追加観測だけを返す。
 Unit Data は impl-lead の追加 context であり、impl-review に Unit 分解を要求しない。不足する根拠は不足として保持する。
@@ -16,9 +16,10 @@ writing review と changed-test coverage / validity は別の適用条件を持�
 
 ## Changed-test applicability and evidence
 
-差分に automated test、fixture、oracle、executable test contract の追加・変更・削除があれば、`test-coverage-reviewer` と `test-validity-reviewer` の両方を適用する。
+`test-verify` と `impl-review` は、差分に automated test、fixture、oracle、executable test contract の追加・変更・削除があれば、`test-coverage-reviewer` と `test-validity-reviewer` の両方を適用する。
 skip / assertion 弱体化、Gunte predicate / contract、EVAL case も含む。test-only は applicable、production-only / no-change は not-applicable で、既存テスト全体の再審査へ広げない。
 not-applicable は実装のテストが十分という判定ではない。
+`impl-lead` では親が Verification Gate 内で受入証拠と恒久テストを裁定する。両 reviewer の起動をその裁定の必須条件にしない。
 
 共通 packet に changed artifact 一覧、Expected Observation、test execution evidence、mutation applicability と applicable mutation evidence、fixture の authoritative source と input consistency を確認する context を加える。
 coverage は主に必要な observable behavior と test artifact の対応・欠落、要求違反でも成功する反例を観測する。validity は主に oracle の識別能力と、独立した契約を満たす正当変種でも失敗する反例を観測する。両者の専門観測を合わせて双方向を扱い、各 reviewer に双方の網羅を要求せず専門外の重要な発見も保持する。
@@ -29,7 +30,7 @@ mutation applicability と evidence generation は execution / QA owner の責�
 ## Writing review
 
 `writing-principles-reviewer` の観点で code の How、test の What、commit の Why、comment / DocBlock の Why Not と文書を確認する。
-対象に含む commit がある場合はその message を渡す。未コミット対象のために commit を作る必要はない。impl-lead は自身の Completion Gate で candidate commit を用意する。
+caller が未コミットのメッセージ案を指定した場合はその案を、対象に commit が含まれる場合は対象のメッセージを渡す。メッセージが供給されない場合は未観測として扱う。
 
 ## Observation and finding handling
 

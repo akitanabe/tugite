@@ -14,11 +14,11 @@ disable-model-invocation: true
 
 top-level で `test-verify` を実行する agent が direct owner であり、bounded verification target の解決、runtime evidence の取得、Problem の採否、因果境界内の remediation、risk review、changed-test acceptance、applicable Completion Gate、final verification を一つの lifecycle で所有する。
 
-その agent は repository Test QA baseline の owner responsibility（obligation、common oracle、validation plane、final adjudication）を baseline self-QA として履行する。この責務は独立した `impl-lead` 固有の Parent QA phase や parent / worker hierarchy、Implementation Unit を導入しない。
+その agent は repository Test QA baseline の owner responsibility（obligation、common oracle、validation plane、final adjudication）を baseline self-QA として履行する。この責務は独立した `impl-lead` 固有の Verification Gate phase や parent / worker hierarchy、Implementation Unit を導入しない。
 
 direct owner は invocation 全体で exactly one の task-local Local Model を所有し、shared Verification Topology result、runtime evidence、任意に取得した RMO result を同じ Model へ reintegrate する。new evidence によって authority、Expected Observation、causal attribution が material に変わる場合だけ affected semantic region を再構成し、stale result を置換する。
 
-`test-report` や `impl-lead` を nested invocation しない。Implementer delegation、Parent QA、Implementation Unit Design をこの Skill の責務へ導入しない。
+`test-report` や `impl-lead` を nested invocation しない。Implementer delegation、Verification Gate、Implementation Unit Design をこの Skill の責務へ導入しない。
 
 入力は report 全体・選択した指摘、または直接指定した bounded target と request、repository / source / config、要求と authoritative Context、test scope、runner / command / environment、write / commit authority である。最初に対象 test membership、対応し得る Behavior と provenance / precedence、execution surface、変更可能範囲を解決する。対象 test は discovery signal、Case、Evidence にはできるが、自身と照合する Behavior または Expected Observation の authority / grounding にはしない。
 

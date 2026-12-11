@@ -22,7 +22,7 @@ assert_same() {
 [[ -f "$repo_root/plugins/cursor/references/verification-topology.md" ]] || fail "missing Verification Topology reference"
 [[ -f "$repo_root/plugins/cursor/skills/impl-plan/references/implementation-unit-design.md" ]] || fail "missing impl-plan Unit Design reference"
 [[ -f "$repo_root/plugins/cursor/skills/impl-lead/SKILL.md" ]] || fail "missing impl-lead skill"
-for reference in execution parent-qa test-acceptance-gate risk-review completion-gate run-owned-lifecycle; do
+for reference in execution verification-gate risk-gate writing-gate run-owned-lifecycle; do
   [[ -f "$repo_root/plugins/cursor/skills/impl-lead/references/$reference.md" ]] || fail "missing impl-lead reference: $reference"
 done
 [[ -f "$repo_root/plugins/cursor/skills/test-verify/SKILL.md" ]] || fail "missing test-verify skill"
@@ -74,13 +74,13 @@ for reference in risk-review completion-gate; do
   assert_same "$source_repo/plugins/cursor/skills/test-verify/references/$reference.md" "$dest_dir/skills/test-verify/references/$reference.md"
 done
 
-for reference in execution parent-qa test-acceptance-gate risk-review completion-gate run-owned-lifecycle; do
+for reference in execution verification-gate risk-gate writing-gate run-owned-lifecycle; do
   assert_same "$source_repo/plugins/cursor/skills/impl-lead/references/$reference.md" "$dest_dir/skills/impl-lead/references/$reference.md"
 done
 
 assert_same "$source_repo/plugins/cursor/skills/impl-plan/references/implementation-unit-design.md" "$dest_dir/skills/impl-plan/references/implementation-unit-design.md"
 
-for reference in model-construction agentic-model-construction interactive-model-construction behavior-model-observation verification-topology reality-model-observation researcher-delegation writable-scope external-effects implementation-review; do
+for reference in model-construction agentic-model-construction interactive-model-construction behavior-model-observation verification-topology reality-model-observation researcher-delegation writable-scope external-effects implementation-review permanent-test-design; do
   assert_same "$source_repo/plugins/cursor/references/$reference.md" "$dest_dir/references/$reference.md"
 done
 

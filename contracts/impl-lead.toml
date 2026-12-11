@@ -20,14 +20,14 @@ applies_to = ["codex"]
 kind = "occurrences"
 pattern = '''fresh specialized reviewer を起動する場合は `fork_turns = "none"` を指定する。'''
 count = 1
-paths = ["plugins/codex/skills/impl-lead/references/risk-review.md"]
+paths = ["plugins/codex/skills/impl-lead/references/risk-gate.md"]
 applies_to = ["codex"]
 
 [contracts.impl-lead-codex-fresh-writing-reviewer-invocation]
 kind = "occurrences"
 pattern = '''fresh `writing-principles-reviewer` を起動する場合は `fork_turns = "none"` を指定する。'''
 count = 1
-paths = ["plugins/codex/skills/impl-lead/references/completion-gate.md"]
+paths = ["plugins/codex/skills/impl-lead/references/writing-gate.md"]
 applies_to = ["codex"]
 
 [contracts.impl-lead-authority-blocking-f9f89e62a71d]
@@ -54,70 +54,34 @@ slice = "impl-lead-run-owned-route"
 pattern = "この reference は run-owned route を選択した場合だけ適用する。"
 applies_to = ["claude", "codex", "cursor"]
 
-[contracts.impl-lead-dispatch-integrity-49c227deba84]
+[contracts.impl-lead-dispatch-integrity-890fe2fad581]
 kind = "requires"
 slice = "impl-lead-dispatch-integrity"
-pattern = "current HEAD が expected accepted baseline と一致し、明示的に許可した既存 state 以外の tracked change がないことを確認する。"
+pattern = "初回 dispatch と変更を残していない再試行では許可済み repository state と照合する。同じ Unit の correction や変更を引き継ぐ再試行では、現在の Candidate Snapshot と許可された Unit-owned 差分に一致することを確認する。"
 applies_to = ["claude", "codex", "cursor"]
 
-[contracts.impl-lead-execution-ownership-44c1e53b4b64]
+[contracts.impl-lead-execution-ownership-da081276addd]
 kind = "requires"
 slice = "impl-lead-execution-ownership"
-pattern = "委譲計画の実行時 readiness、execution capability、execution orchestration、Parent QA、Unit acceptance、run-wide final verification、integration / closeout を一つの run として所有する。"
+pattern = "委譲計画の実行時 readiness、execution capability、execution orchestration、Acceptance Gates、Unit commit / acceptance、run-wide final verification、integration / closeout を一つの run として所有する。"
 applies_to = ["claude", "codex", "cursor"]
 
-[contracts.impl-lead-parent-qa-91915483584c]
+[contracts.impl-lead-verification-gate-d75d9fcd45cb]
 kind = "requires"
-slice = "impl-lead-parent-qa"
+slice = "impl-lead-verification-gate"
 pattern = "親は obligation、oracle、validation plane を確定し、reviewer の Pass や Implementer の report を Unit acceptance の根拠にしない。"
 applies_to = ["claude", "codex", "cursor"]
 
-[contracts.impl-lead-parent-qa-bmo-applicability-9cbe10556e15]
+[contracts.impl-lead-verification-gate-bmo-applicability-1f6ee02b366a]
 kind = "requires"
-slice = "impl-lead-parent-qa-applicability"
+slice = "impl-lead-verification-gate-applicability"
 pattern = "meaningful Red または changed behavioral test の妥当性を acceptance evidence に使う場合だけ BMO を適用する。"
 applies_to = ["claude", "codex", "cursor"]
 
-[contracts.impl-lead-parent-qa-mutation-applicability-28a571bbe75b]
+[contracts.impl-lead-verification-gate-mutation-applicability-fae57abd5ed0]
 kind = "requires"
-slice = "impl-lead-parent-qa-applicability"
+slice = "impl-lead-verification-gate-applicability"
 pattern = "mutation evidence は behavior、test、executable contract に applicable な場合だけ必須とする。"
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-completion-gate-c7860db939d6]
-kind = "requires"
-slice = "impl-lead-completion-gate"
-pattern = "候補 snapshot を1 commitにし、その commit を fresh / context-isolated な `writing-principles-reviewer` に一度だけ渡して、`../../../references/implementation-review.md` の Writing review と共通 input / finding handling を適用する。"
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-completion-clean-fdffbe4fb757]
-kind = "requires"
-slice = "impl-lead-completion-gate"
-pattern = "HEAD が candidate commit と一致し、index と working tree が clean であることを確認する。"
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-completion-adjudication-6c78d91cfb35]
-kind = "requires"
-slice = "impl-lead-completion-gate"
-pattern = "親は各 finding を `adopted`、`rejected`、`unresolved` に裁定する。"
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-completion-rejected-025c49eb5f12]
-kind = "requires"
-slice = "impl-lead-completion-gate"
-pattern = "finding がないか全 finding が `rejected` なら、candidate commit を変更せず gate-complete とする。"
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-completion-snapshot-06caf152104d]
-kind = "requires"
-slice = "impl-lead-completion-gate"
-pattern = "reviewed snapshot と amended snapshot の before / after diff から adopted finding 対応以外の変更がないことを親が確認する。"
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-completion-message-owner-5ff6e3544a31]
-kind = "requires"
-slice = "impl-lead-completion-gate"
-pattern = "`commit-message-only correction` は commit owner である親が行う。"
 applies_to = ["claude", "codex", "cursor"]
 
 [contracts.impl-lead-final-verification-a7bdf3865161]
@@ -213,124 +177,147 @@ slice = "impl-lead-run-owned-external-effects-pointer"
 pattern = "run-owned lifecycle の各 Action の cross-cutting eligibility は `../../../references/external-effects.md` に従う。"
 applies_to = ["claude", "codex", "cursor"]
 
-[contracts.impl-lead-test-acceptance-policy-id-a1a23acb0ed5]
-kind = "requires"
-slice = "impl-lead-test-acceptance-policy"
-pattern = "policy_id = \"impl-lead-test-acceptance-v1\""
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-acceptance-lifecycle-ce2b1df24a5f]
-kind = "requires"
-slice = "impl-lead-test-acceptance-policy"
-pattern = "lifecycle = [\"implementation\", \"parent-qa\", \"risk-directed-review\", \"candidate-commit\", \"test-acceptance-gate\", \"completion-gate\", \"unit-accepted\"]"
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-acceptance-applicability-37b4b7abb790]
-kind = "requires"
-slice = "impl-lead-test-acceptance-policy"
-pattern = "applicability = \"candidate diff changes automated test, fixture, oracle, or executable test contract\""
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-acceptance-test-only-74a56894e298]
-kind = "requires"
-slice = "impl-lead-test-acceptance-policy"
-pattern = "test_only = \"applicable\""
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-acceptance-production-only-6259e463ab09]
-kind = "requires"
-slice = "impl-lead-test-acceptance-policy"
-pattern = "production_only = \"not-applicable\""
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-acceptance-reviewers-c83d11bc844f]
-kind = "requires"
-slice = "impl-lead-test-acceptance-policy"
-pattern = "reviewers = [\"test-coverage-reviewer\", \"test-validity-reviewer\"]"
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-acceptance-snapshot-85de21404f51]
-kind = "requires"
-slice = "impl-lead-test-acceptance-policy"
-pattern = "snapshot = \"same immutable candidate commit and comparison base\""
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-acceptance-reviewer-access-987ecd306d67]
-kind = "requires"
-slice = "impl-lead-test-acceptance-policy"
-pattern = "reviewer_access = \"fresh / context-isolated; read-only / report-only\""
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-acceptance-parent-ownership-bd9a903e2dce]
-kind = "requires"
-slice = "impl-lead-test-acceptance-policy"
-pattern = "parent_ownership = [\"obligation\", \"oracle\", \"validation plane\", \"Expected Observation\", \"necessary verification\", \"mutation applicability\", \"finding adjudication\", \"Unit acceptance\"]"
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-acceptance-correction-2fd0eda2ee21]
-kind = "requires"
-slice = "impl-lead-test-acceptance-policy"
-pattern = "correction = \"implementation correction; rerun Parent QA and affected Test Acceptance review\""
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-acceptance-control-76a795983461]
-kind = "requires"
-slice = "impl-lead-test-acceptance-flow"
-pattern = "changed test artifact がない場合は `not-applicable` を返す。"
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-acceptance-control-c232085d92ee]
-kind = "requires"
-slice = "impl-lead-test-acceptance-flow"
-pattern = "fresh / context-isolated な `test-coverage-reviewer` と `test-validity-reviewer` を起動し、read-only / report-only で finding Data を回収する。"
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-acceptance-control-c6c459cdf147]
-kind = "requires"
-slice = "impl-lead-test-acceptance-flow"
-pattern = "両結果を `parent-adjudication-required` として親へ返す。"
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-acceptance-lifecycle-9df16ee09c77]
-kind = "requires"
-slice = "impl-lead-unit-lifecycle"
-pattern = "4. candidate commit を作り、`references/test-acceptance-gate.md` により changed test artifact がある場合は Test Acceptance Gate を通し、ない場合は `not-applicable` とする。\n5. `references/completion-gate.md` の mandatory Completion Gate を通す。"
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-codex-fresh-test-reviewer-invocation]
-kind = "occurrences"
-pattern = 'fresh test reviewer を起動する場合は `fork_turns = "none"` を指定する。'
-count = 1
-paths = ["plugins/codex/skills/impl-lead/references/test-acceptance-gate.md"]
-applies_to = ["codex"]
-
 [contracts.impl-lead-plan-consumption-6067d6b04edf]
 kind = "requires"
 slice = "impl-lead-plan-consumption"
 pattern = "親は準備済み委譲計画の分解・担当・引継ぎ方針を保持し、無条件に Unit Design や委譲計画を作り直さない。"
 applies_to = ["claude", "codex", "cursor"]
 
-[contracts.impl-lead-test-counterexamples]
-kind = "occurrences"
-pattern = '''親は共有基準に従う coverage の見逃し・欠落と validity の識別能力・正当変種の誤拒否を合わせ、双方向の反例と counterevidence を受入判断へ反映する。制約の原因と誤拒否の影響が同じ finding は重複を整理する。各 reviewer に両方向の網羅を課さず、obligation / Expected Observation と finding 採否は親に残す。静的確認、実行を要する疑い、材料不足を区別し、必要な実証の不足は Pass で埋めない。'''
-count = 1
-paths = ["plugins/claude/skills/impl-lead/references/test-acceptance-gate.md", "plugins/codex/skills/impl-lead/references/test-acceptance-gate.md", "plugins/cursor/skills/impl-lead/references/test-acceptance-gate.md"]
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-parent-qa-variant-directions-e3943807e679]
+[contracts.impl-lead-verification-gate-variant-directions-12eb6710857e]
 kind = "requires"
-slice = "impl-lead-parent-qa-applicability"
+slice = "impl-lead-verification-gate-applicability"
 pattern = '''mutation evidence は behavior、test、executable contract に applicable な場合だけ必須とする。親は検証方向と必要な evidence を選び、要求違反の変種では obligation の meaningful violation を対応する assertion が検出するか、正当変種では独立した要求・契約を満たす変更を誤拒否しないかを別々に確認する。正当性は対象 test や現実装だけから導出せず、provenance / 適用範囲と成立条件を保持する。outside-slice decoy が誤反応しないことも applicable な場合に確認する。'''
 applies_to = ["claude", "codex", "cursor"]
 
-[contracts.impl-lead-parent-qa-variant-identity-c2a9a87be44c]
+[contracts.impl-lead-verification-gate-variant-identity-3efa940494d9]
 kind = "requires"
-slice = "impl-lead-parent-qa-applicability"
+slice = "impl-lead-verification-gate-applicability"
 pattern = '''実行前に baseline と変種の exact target、byte / diff identity、owned dirty state、既知 failure、runner / command / environment / membership、対象 assertion と予測される観測、復元手順と復元確認を固定する。対象 assertion への到達と結果を追い、syntax / setup / runner / 環境 failure、別 Case の failure、未実行を対象の検出や誤拒否の実証と混同しない。復元後は同じ baseline identity と既知 failure に照らして再確認し、baseline が Green なら Green へ戻ったことを確認する。'''
 applies_to = ["claude", "codex", "cursor"]
 
-[contracts.impl-lead-parent-qa-variant-restoration-bb92fd6116ed]
+[contracts.impl-lead-verification-gate-variant-restoration-8999564de668]
 kind = "requires"
-slice = "impl-lead-parent-qa-applicability"
+slice = "impl-lead-verification-gate-applicability"
 pattern = '''すべての終了経路で、後続の修正・review・commit より前に baseline byte / diff と owned dirty state を復元して確認する。task-owned かつ安全に完全復元できる範囲だけを一時変更し、mutation-only test / fixture / helper / config / dependency を candidate / deliverable に含めない。復元が不明なら後続の write / commit を止め、状態の evidence を残して stop-incomplete とする。mutation が安全に適用不能なら、その理由と代替 evidence が acceptance に十分か親が裁定し、不足なら accept しない。恒久的な contract mutation test を作らない。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-lead-unit-lifecycle-e5f46d272977]
+kind = "requires"
+slice = "impl-lead-unit-lifecycle"
+pattern = '''各 Unit は次の順で進める。Verification Gate、Risk Gate、Writing Gate を Acceptance Gates と呼ぶ。親が finding の採否と各 Gate の通過可否を裁定し、条件付き Gate の `not-applicable` と未実行・未解決を区別する。
+
+1. Implementation: `references/execution.md` により readiness、route、tier、context、Writable Scope、TDD、monitoring を確定して実装する。
+2. Verification Gate: `references/verification-gate.md` により全 Unit の受入証拠と、変更した恒久テストの妥当性を別々に確認する。
+3. Risk Gate: concrete risk が受入判断を変え得る場合に限り、`references/risk-gate.md` により専門的観測と裁定を行う。external Action の safety / risk precondition は Action より前に確認する。
+4. Writing Gate: 全 Unit で `references/writing-gate.md` により成果物と親のコミットメッセージ案を確認する。
+5. Commit: 全 applicable Gate の有効な通過証拠が揃った後、確認済みの成果物とメッセージを親が一つの commit に固定する。
+6. Accepted: commit が成立し内容の一致を確認した場合だけ到達する Unit の終了状態とする。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-lead-snapshot-integrity-aabc4dacbf0b]
+kind = "requires"
+slice = "impl-lead-snapshot-integrity"
+pattern = '''Candidate Snapshot は未コミットの検証・レビュー対象を同定する。親は expected accepted baseline / comparison base、追加・削除を含む exact diff / content identity、index / working tree の owned state、対象 membership を固定する。Unit 外・他者所有の変更と一時的な mutation artifact を除外する。各 Gate では同じ snapshot を使い、観測前後に current state と照合し、レビュー中は writer を入れない。整合を確認できない観測を通過証拠に使わない。
+
+採用した finding は未受入 Unit 内の Implementation correction とし、メッセージだけの修正は親が行う。修正後に snapshot を更新し、before / after diff から影響する証拠と適用条件を特定して必要な検証・レビューをやり直す。影響しない証拠は有効性を確認して保持する。Writing Gate の bounded correction は専用 reference に従う。必要な証拠が得られない、権限内で閉じない、または同じ証拠で進展しない場合は `stop-incomplete` とする。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-lead-commit-closure-6b98a511d28d]
+kind = "requires"
+slice = "impl-lead-commit-closure"
+pattern = '''親は全 applicable Gate の通過証拠と、確認済み Candidate Snapshot・コミットメッセージの一致を確かめてから、当該 Unit の成果物だけを 1 Unit = 1 Commit として固定する。Commit 工程では新たな意味判断、実装修正、メッセージ作成を行わない。commit の親/base、成果物、メッセージ、HEAD / index / working tree を確認し、確認済み成果物・メッセージおよび許可された既存 state との一致が確認できたときだけ Accepted とする。failure、unknown result、mismatch では Accepted とせず、state と evidence を保持し既存 safety / incomplete boundary に従う。accepted commit は amend、reopen、renormalize しない。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-lead-writing-message-c95923194d4b]
+kind = "requires"
+slice = "impl-lead-writing-message"
+pattern = '''親はコミットメッセージ案を作成し、未コミット Candidate Snapshot と共通 packet に添えて `writing-principles-reviewer` に渡す。`../../../references/implementation-review.md` の Writing review と共通 input / finding handling を適用する。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-lead-writing-correction-b4330f45584f]
+kind = "requires"
+slice = "impl-lead-writing-correction"
+pattern = '''採用した finding は observable behavior、scope、Unit responsibility、public contract、test semantics を変えない局所修正に限る。メッセージだけの修正は親が行い、成果物の writing-only correction は fresh `focused-implementer` に渡す。semantic な修正が必要なら writing-only として扱わず既存の authority / incomplete boundary へ返す。
+
+修正後は before / after の成果物とメッセージを照合し、採用事項に閉じた局所性、非 semantic 性、repository state、先行 Gate の適用条件と証拠の有効性を確認する。影響する証拠を再確認し、影響しない証拠は保持する。親がこれらを確認できる場合は writing reviewer を反復せず、更新された Candidate Snapshot とメッセージを確認済みとして Commit に渡す。確認できない場合は `stop-incomplete` とする。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-lead-fresh-dispatch-8a142b8b512c]
+kind = "requires"
+slice = "impl-lead-fresh-dispatch"
+pattern = '''初回実装・修正・再試行は fresh context を既定とする。continuation は同じ Unit の同じ担当が、実行中のプロセスなど安全に引き継ぎにくい現在の状態を保持する必要がある場合に限り、その状態と理由を親が記録する。同じ Unit というだけでは理由にならない。別 Unit・別責務・失効した前提・独立観測には fresh context を使う。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-lead-targeted-verification-be496b59eaca]
+kind = "requires"
+slice = "impl-lead-targeted-verification"
+pattern = '''通常の検証で合意済み保証の証拠が十分なら、高度な検証は追加しない。必要な場合だけ、Unit の保証対象、既存証拠の不足と具体的リスクに合う手法を選ぶ。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-lead-transient-verification-357d6d0bb0ea]
+kind = "requires"
+slice = "impl-lead-transient-verification"
+pattern = '''一時検証は task-owned で安全に復元できる範囲で行い、上記の baseline identity、観測の妥当性、実行エラーの区別、終了経路ごとの復元確認を適用する。検証専用コード・モデル・変異・fixture・helper・スクリプト・dependency は Candidate Snapshot と deliverable に含めず、保証に必要な実装・永続テストの修正だけを反映する。復元が確認できなければ既存の停止境界に従う。判定不能な結果を成功の証拠にせず、必須証拠が不足する場合は通過させない。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-lead-report-scope-findings-b9e1ab730c74]
+kind = "requires"
+slice = "impl-lead-report-scope-findings"
+pattern = '''保証・検証範囲に不足がある可能性や範囲外の有意な問題は、内容と根拠を既存の完了報告へ残す。未確認の懸念は確認済み欠陥と区別し、合意済み保証の必須証拠不足と混同しない。これらの発見から保証・実装範囲や完了阻害条件を独断で追加しない。合意済み要求の成立に不可欠な authority 外の対応は既存 authority gap / incomplete boundary に従う。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.implementation-playbook-catalog-e1e18bde51b6]
+kind = "requires"
+slice = "implementation-playbook-catalog"
+pattern = '''| Bug Fix | 合意済みの期待挙動と実挙動の差を解消する | 不具合を再現し、原因を修正して、元の不具合が解消したことを確認する。 |
+| Feature | 挙動を追加する、または合意に基づいて変える | 合意済みの要求から実装し、追加・変更した期待挙動を確認する。 |
+| Refactoring | 外部挙動を保ちながら構造を改善する | 維持する挙動と改善する構造を定め、変更後に両方を確認する。 |
+| Performance Improvement | 性能上の問題を解消する | 計測から改善箇所を判断し、同等の条件で変更前後を比較する。 |'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.implementation-playbook-bug-fix-tdd-5ffa22b545a5]
+kind = "requires"
+slice = "implementation-playbook-bug-fix-tdd"
+pattern = '''Bug Fix では、意味のある再現テストを低コストで作れる場合に Red → Green → Refactor を用いる。meaningful Red が成立し得ても、再現テストの作成が実用的でなく、修正前の不具合と修正後の解消を確認できる十分な代替証拠が得られる場合は、その証拠を用いてよい。再現テストを使わない理由と前後の証拠を返す。証拠が不足していれば検証成立としない。この実用性による例外は Bug Fix に限る。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-lead-playbook-handoff-b2f299e09c4c]
+kind = "requires"
+slice = "impl-lead-playbook-handoff"
+pattern = '''親は実装開始時に `../../../references/implementation-playbooks.md` を参照し、選択済みの Playbook を適用する。初回委譲、修正、再試行では同じ Playbook 名と対応する短い指示を渡す。Bug Fix では TDD 適用条件も引き継ぐ。direct route でも同じ規定を適用する。Playbook 未記載の既存計画は共通規則で進め、未記載だけを readiness 不足としない。明示された未知の名称や矛盾する選択は、範囲や要件を変えず上流に確認する。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-lead-playbook-evidence-06e6ecf1ebb9]
+kind = "requires"
+slice = "impl-lead-playbook-evidence"
+pattern = '''受入は合意済み保証に対する証拠の十分性と妥当性で裁定する。Playbook への準拠は受入条件にしない。TDD を適用した場合はその証拠を評価し、適用しなかった場合は代替証拠を評価する。TDD 未実施だけでは差し戻さず、必須証拠が不足する場合は通過させない。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.permanent-test-design-6914b72c2857]
+kind = "requires"
+slice = "permanent-test-design"
+pattern = '''1. 今後防ぎたい回帰と、その根拠となる合意済みの挙動を明確にする。
+2. その回帰を検出できる最小限の恒久テストを残す。
+3. 実装の細部を仕様として固定せず、正当な変更を誤拒否しない。
+4. 削除・変更・弱体化で必要な回帰検出能力を失わせない。
+5. 今回の確認にだけ必要な検証は一時検証とし、恒久化しない。
+
+| 今回の受入れに必要 | 今後の回帰防止に必要 | 取り扱い |
+| --- | --- | --- |
+| 必要 | 必要 | 恒久テスト |
+| 必要 | 不要 | 一時検証 |
+| 不要 | 必要 | 恒久テスト |
+| 不要 | 不要 | 追加しない・残さない |'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-lead-permanent-test-handoff-4c945d0d929d]
+kind = "requires"
+slice = "impl-lead-permanent-test-handoff"
+pattern = '''親は初回・修正・再試行の既存 handoff に `../../../references/permanent-test-design.md` の共通規範を含める。実装者は追加・変更・削除する恒久テストにこの規範を適用する。direct route でも同じ規範を使う。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-lead-verify-test-design-ee60bc274ebe]
+kind = "requires"
+slice = "impl-lead-verify-test-design"
+pattern = '''親は同じ Candidate Snapshot に対して、今回の受入証拠と、変更した恒久テストの維持価値・回帰検出能力を別々に裁定する。恒久テストは `../../../references/permanent-test-design.md` に従い、追加・変更・削除した範囲を確認する。'''
 applies_to = ["claude", "codex", "cursor"]

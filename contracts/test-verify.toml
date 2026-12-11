@@ -60,10 +60,10 @@ slice = "test-verify-direct-ownership"
 pattern = "top-level で `test-verify` を実行する agent が direct owner であり、bounded verification target の解決、runtime evidence の取得、Problem の採否、因果境界内の remediation、risk review、changed-test acceptance、applicable Completion Gate、final verification を一つの lifecycle で所有する。"
 applies_to = ["claude", "codex", "cursor"]
 
-[contracts.test-verify-baseline-parent-self-qa-2a1489151cb2]
+[contracts.test-verify-baseline-parent-self-qa-067b09a20e21]
 kind = "requires"
 slice = "test-verify-baseline-parent-self-qa"
-pattern = "その agent は repository Test QA baseline の owner responsibility（obligation、common oracle、validation plane、final adjudication）を baseline self-QA として履行する。この責務は独立した `impl-lead` 固有の Parent QA phase や parent / worker hierarchy、Implementation Unit を導入しない。"
+pattern = "その agent は repository Test QA baseline の owner responsibility（obligation、common oracle、validation plane、final adjudication）を baseline self-QA として履行する。この責務は独立した `impl-lead` 固有の Verification Gate phase や parent / worker hierarchy、Implementation Unit を導入しない。"
 applies_to = ["claude", "codex", "cursor"]
 
 [contracts.test-verify-local-model-4822ace736c6]
@@ -78,10 +78,10 @@ slice = "test-verify-local-model"
 pattern = "new evidence によって authority、Expected Observation、causal attribution が material に変わる場合だけ affected semantic region を再構成し、stale result を置換する。"
 applies_to = ["claude", "codex", "cursor"]
 
-[contracts.test-verify-consumer-boundary-2c4a8caff8c3]
+[contracts.test-verify-consumer-boundary-fb5ed80ee080]
 kind = "requires"
 slice = "test-verify-consumer-boundary"
-pattern = "`test-report` や `impl-lead` を nested invocation しない。Implementer delegation、Parent QA、Implementation Unit Design をこの Skill の責務へ導入しない。"
+pattern = "`test-report` や `impl-lead` を nested invocation しない。Implementer delegation、Verification Gate、Implementation Unit Design をこの Skill の責務へ導入しない。"
 applies_to = ["claude", "codex", "cursor"]
 
 [contracts.test-verify-invocation-identity-89e1808d8d8a]

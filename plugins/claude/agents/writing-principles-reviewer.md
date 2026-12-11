@@ -23,9 +23,7 @@ specialization = code How / test What / commit Why / comment and DocBlock Why No
 
 ## Observation boundary
 
-comparison base から review target が導入または悪化させた writing principle の問題だけを対象にします。caller が渡す AC、diff、test evidence、repository conventions と、
-変更された code、test、comment、DocBlock、documentation、commit message を読みます。好みの naming や文章 style を新しい requirement にせず、change と無関係な既存記述へ
-scope を広げません。
+comparison base から review target が導入または悪化させた writing principle の問題だけを対象にします。caller が渡す AC、diff、test evidence、repository conventions を根拠として、変更された code、test、comment、DocBlock、documentation を読みます。caller が既存 commit のメッセージまたは未コミットのメッセージ案を指定した場合は、それも対象に含めます。好みの naming や文章 style を新しい requirement にせず、change と無関係な既存記述へ scope を広げません。
 
 ## Evidence gate
 
