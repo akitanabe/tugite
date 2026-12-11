@@ -24,6 +24,7 @@ disable-model-invocation: true
 
 実装対象の委譲文書がある場合は、その内容を受け取る。名前・書式だけで有効と判断せず、元プランとの対応、Unit Data、担当・引継ぎ・順序・検証と前提の不足を確認する。
 通常の Plan / request / established direction から実装する場合で委譲計画がまだないときだけ、`../impl-plan/SKILL.md` の計画責務を利用して委譲文書を用意する。実装を依頼する input authority がある場合は、その範囲で計画から実行へ進める。
+選択済み Playbook の適用と、Playbook を記載していない既存計画の扱いは `references/execution.md` に従う。
 impl-plan 単独の呼び出しは文書を返して終了する。文書の存在や種類から実行許可を導かず、毎回固定の追加承認も要求しない。
 
 Unit Data の正本は `../impl-plan/SKILL.md` である。親は準備済み委譲計画の分解・担当・引継ぎ方針を保持し、無条件に Unit Design や委譲計画を作り直さない。
@@ -52,15 +53,14 @@ execution 前に integration target と selected isolation の repository / work
 
 通常は Unit を dependency order で serial execution する。parallel implementation はこの workflow の policy に含めない。
 
-各 Unit は次の順で進める。Verification Gate、Risk Gate、Test Gate、Writing Gate を Acceptance Gates と呼ぶ。親が finding の採否と各 Gate の通過可否を裁定し、条件付き Gate の `not-applicable` と未実行・未解決を区別する。
+各 Unit は次の順で進める。Verification Gate、Risk Gate、Writing Gate を Acceptance Gates と呼ぶ。親が finding の採否と各 Gate の通過可否を裁定し、条件付き Gate の `not-applicable` と未実行・未解決を区別する。
 
 1. Implementation: `references/execution.md` により readiness、route、tier、context、Writable Scope、TDD、monitoring を確定して実装する。
-2. Verification Gate: `references/verification-gate.md` により全 Unit の AC に対する保証と evidence を確認する。
+2. Verification Gate: `references/verification-gate.md` により全 Unit の受入証拠と、変更した恒久テストの妥当性を別々に確認する。
 3. Risk Gate: concrete risk が受入判断を変え得る場合に限り、`references/risk-gate.md` により専門的観測と裁定を行う。external Action の safety / risk precondition は Action より前に確認する。
-4. Test Gate: changed test artifact がある場合に `references/test-gate.md` により coverage / validity を確認する。該当しない場合は `not-applicable` とする。
-5. Writing Gate: 全 Unit で `references/writing-gate.md` により成果物と親のコミットメッセージ案を確認する。
-6. Commit: 全 applicable Gate の有効な通過証拠が揃った後、確認済みの成果物とメッセージを親が一つの commit に固定する。
-7. Accepted: commit が成立し内容の一致を確認した場合だけ到達する Unit の終了状態とする。
+4. Writing Gate: 全 Unit で `references/writing-gate.md` により成果物と親のコミットメッセージ案を確認する。
+5. Commit: 全 applicable Gate の有効な通過証拠が揃った後、確認済みの成果物とメッセージを親が一つの commit に固定する。
+6. Accepted: commit が成立し内容の一致を確認した場合だけ到達する Unit の終了状態とする。
 
 ### Candidate Snapshot and correction
 
@@ -87,7 +87,7 @@ accepted Unit は reopen、amend、renormalize しない。Final Correction Unit
 
 Final Correction Unit の8 fieldは既存 boundary と failure evidence から一意に導出する。`id` は run 内一意、`purpose` は具体的な failure の局所解消、`acceptance_criteria` は failure observation の解消を証明する observable postcondition、`scope` は owner Unit の既存 `scope.change` 内、`implementation_freedom` は局所的な実装方法、`constraints` は owner Unit と input authority から継承する制約、`depends_on` は owner Unit への semantic dependency と全 accepted commit を含む selected execution tip の repository precondition、`verification` は確定済みの focused verification と run-wide final verification とする。Final Correction Unit 自体の accept / revert boundary は新しい correction commit とする。
 
-Final Correction Unit は同じ run で1つだけ構成できる。fresh `focused-implementer` が実装し、通常の Unit Lifecycle に従って applicable Gate を通した後に親が新しい commit として固定する。accepted 後に run-wide final verification を再実行し、`passed` でなければ新しい Final Correction Unit を連鎖させず `stop-incomplete` とする。8条件の一つでも満たさない failure も `stop-incomplete` とする。
+Final Correction Unit は同じ run で1つだけ構成できる。親が correction の主目的に合う Playbook を `../../references/implementation-playbooks.md` から一つ選ぶ。fresh `focused-implementer` がその Playbook で実装し、通常の Unit Lifecycle に従って applicable Gate を通した後に親が新しい commit として固定する。accepted 後に run-wide final verification を再実行し、`passed` でなければ新しい Final Correction Unit を連鎖させず `stop-incomplete` とする。8条件の一つでも満たさない failure も `stop-incomplete` とする。
 
 final verification が Green の場合だけ、run-owned route では `references/run-owned-lifecycle.md` により integration と cleanup eligibility を別々に裁定し、Human 指定 route では明示された ownership / authority の内側だけで closeout する。external Action がある場合は `../../references/external-effects.md` を適用する。
 
@@ -95,7 +95,7 @@ final verification が Green の場合だけ、run-owned route では `reference
 
 `accepted` は全 Unit accepted、run-wide final verification Green、要求された integration が確認済みで、必須 external Action が verified `実行済み` または Human により明示的に不要化され、blocking authority gap がない場合だけ返す。必須 external Action が `未実行` または `結果不明` なら evidence / retention state を保持して `stop-incomplete` とする。`stop-incomplete` となった run の accepted commits は selected execution ref に保持し、部分 integration しない。
 
-conversation final report には Unit 状態、commit / branch / integration、Verification Gate / verification、Risk Gate の結果 / applicability、Test Gate の結果 / applicability、Writing Gate、external effect state、final verification、residual risk、cleanup / retention、blocking authority gap、report-only incidental finding を記す。固定 ledger や persistent report schema は作らない。
+conversation final report には Unit 状態、commit / branch / integration、Verification Gate の受入証拠と恒久テストの裁定、Risk Gate の結果 / applicability、Writing Gate、external effect state、final verification、residual risk、cleanup / retention、blocking authority gap、report-only incidental finding を記す。Verification Gate で見つかった保証・検証範囲の不足の可能性と範囲外の有意な問題は、確認状態と根拠を添えてこの報告へ含める。固定 ledger や persistent report schema は作らない。
 
 ## Reference ownership
 
@@ -103,7 +103,6 @@ conversation final report には Unit 状態、commit / branch / integration、V
 - `references/execution.md`: implementation dispatch と monitoring
 - `references/verification-gate.md`: mandatory Verification Gate と Test QA baseline
 - `references/risk-gate.md`: risk-directed specialized review
-- `references/test-gate.md`: changed test artifact の coverage / validity acceptance
 - `references/writing-gate.md`: 成果物とコミットメッセージ案の writing review
 - `references/run-owned-lifecycle.md`: worktree、integration、cleanup
 - `../../references/external-effects.md`: repository 外も含む side-effect safety

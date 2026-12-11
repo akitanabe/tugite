@@ -68,3 +68,9 @@ kind = "order"
 before = "impl-plan-method-rmo-relation"
 after = "impl-plan-method-partition-relation"
 applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-plan-playbook-selection-f1052c594b8b]
+kind = "requires"
+slice = "impl-plan-playbook-selection"
+pattern = '''各 Work Unit（WU）の定義時に、`../../references/implementation-playbooks.md` の選択条件を主目的に照らし、一つの Playbook を選ぶ。選択に沿って既存要求に基づく実装範囲、保証対象、検証方法を具体化し、委譲文書の各 WU の引き継ぎ情報に Playbook 名を明示する。Unit Data の8 field と WU 記法を維持する。Playbook のためだけに分割せず、詳細な選択理由や複数案比較は求めない。'''
+applies_to = ["claude", "codex", "cursor"]
