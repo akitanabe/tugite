@@ -47,7 +47,7 @@ TDD を適用した場合はその証拠を評価し、適用しなかった場�
 - Property-based Testing は入力の組み合わせに対する不変条件を確かめる。
 - Model-based Testing はモデルから導いた操作列・状態遷移で実装を確かめる。
 - Model Checking はモデルの状態空間で不変条件の破壊や矛盾を探す。実装の証拠として扱うには、観測に関係する状態・遷移・前提が実装と対応することを確かめる。
-- Mutation Testing は永続テストの検出漏れ・過剰制約を確かめる。適用判断と双方向の証拠は上記 Baseline self-QA に従う。
+- Mutation Testing は永続テストの検出漏れ・過剰制約を確かめる。親は実行前に `../../../references/verification-judgment.md` を参照し、適用可否と双方向に必要な証拠を判断する。実行前の固定、正確な観測と復元は上記 Baseline self-QA に従う。
 
 <!-- @contract impl-lead-transient-verification -->
 一時検証は task-owned で安全に復元できる範囲で行い、上記の baseline identity、観測の妥当性、実行エラーの区別、終了経路ごとの復元確認を適用する。検証専用コード・モデル・変異・fixture・helper・スクリプト・dependency は Candidate Snapshot と deliverable に含めず、保証に必要な実装・永続テストの修正だけを反映する。復元が確認できなければ既存の停止境界に従う。判定不能な結果を成功の証拠にせず、必須証拠が不足する場合は通過させない。

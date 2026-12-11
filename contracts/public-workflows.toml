@@ -188,10 +188,10 @@ slice = "impl-review-specialist-review"
 pattern = '''Risk Review は修正推奨を変え得る concrete risk に応じて specialist を選ぶ。Writing Review は既存の writing reviewer と観測条件に従う。両方に `../../references/implementation-review.md` の共通 packet と裁定を適用し、reviewer は fresh / context-isolated、read-only / report-only で同一 Snapshot を観測する。'''
 applies_to = ["claude", "codex", "cursor"]
 
-[contracts.impl-review-read-only-2b6d5070e34f]
+[contracts.impl-review-read-only-4b3cd5ded8c3]
 kind = "requires"
 slice = "impl-review-read-only"
-pattern = '''レビューは読み取り専用とし、コード・テスト・設定・index・作業ツリーを変更しない。mutation や一時検証のための変更と復元、commit・push・merge、修正・受入を行わない。Human が採用・見送り・再検討を判断し、その後の依頼が修正と必要な検証の authority になる。'''
+pattern = '''レビューは読み取り専用とし、コード・テスト・設定・index・作業ツリーを変更しない。mutation や一時検証のための変更と復元、commit・push・merge、修正・受入を行わない。実装単位の再分解・再委譲はしない。Human が採用・見送り・再検討を判断し、その後の依頼が修正と必要な検証の authority になる。'''
 applies_to = ["claude", "codex", "cursor"]
 
 [contracts.impl-review-verification-is-parent-owned-coverage]
