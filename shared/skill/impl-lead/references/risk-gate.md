@@ -8,7 +8,7 @@ fresh specialized reviewer を起動する場合は `fork_turns = "none"` を指
 <!-- @/only -->
 
 親は具体的なリスクが受入判断に影響する場合に Risk Gate を適用し、該当しなければ `not-applicable` とする。共通 Candidate Snapshot の同一性を観測前後に確認する。親は選んだ全 reviewer の結果を回収して裁定した後にだけ adopted finding の mutation を開始する。
-changed test artifact の通常の coverage / validity acceptance は `test-gate.md` が所有し、specialist review で代替しない。
+変更した恒久テストの coverage / validity と受入証拠の判断は `verification-gate.md` が所有する。
 
 ## Adjudication and correction
 

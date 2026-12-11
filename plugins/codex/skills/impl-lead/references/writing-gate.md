@@ -14,7 +14,7 @@ fresh `writing-principles-reviewer` を起動する場合は `fork_turns = "none
 
 ### writing-review-control
 
-Trigger: Verification Gate と applicable Risk Gate / Test Gate が通過し、Candidate Snapshot とコミットメッセージ案が固定されている。
+Trigger: Verification Gate と applicable Risk Gate が通過し、Candidate Snapshot とコミットメッセージ案が固定されている。
 
 Inputs: Unit Data、expected accepted baseline、Candidate Snapshot、コミットメッセージ案、AC、verification evidence、先行 Gate の結果 / applicability、repository state。
 

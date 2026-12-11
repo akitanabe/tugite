@@ -177,96 +177,10 @@ slice = "impl-lead-run-owned-external-effects-pointer"
 pattern = "run-owned lifecycle の各 Action の cross-cutting eligibility は `../../../references/external-effects.md` に従う。"
 applies_to = ["claude", "codex", "cursor"]
 
-[contracts.impl-lead-test-gate-policy-id-79713184304a]
-kind = "requires"
-slice = "impl-lead-test-gate-policy"
-pattern = "policy_id = \"impl-lead-test-gate-v1\""
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-gate-applicability-c999258ef9b6]
-kind = "requires"
-slice = "impl-lead-test-gate-policy"
-pattern = "applicability = \"candidate diff changes automated test, fixture, oracle, or executable test contract\""
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-gate-test-only-1acd89affe45]
-kind = "requires"
-slice = "impl-lead-test-gate-policy"
-pattern = "test_only = \"applicable\""
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-gate-production-only-5f10f990208f]
-kind = "requires"
-slice = "impl-lead-test-gate-policy"
-pattern = "production_only = \"not-applicable\""
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-gate-reviewers-cd1c3ab5e028]
-kind = "requires"
-slice = "impl-lead-test-gate-policy"
-pattern = "reviewers = [\"test-coverage-reviewer\", \"test-validity-reviewer\"]"
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-gate-snapshot-12d707a14194]
-kind = "requires"
-slice = "impl-lead-test-gate-policy"
-pattern = "snapshot = \"same uncommitted Candidate Snapshot and comparison base\""
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-gate-reviewer-access-e84bb7a014f1]
-kind = "requires"
-slice = "impl-lead-test-gate-policy"
-pattern = "reviewer_access = \"fresh / context-isolated; read-only / report-only\""
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-gate-parent-ownership-c1f714313468]
-kind = "requires"
-slice = "impl-lead-test-gate-policy"
-pattern = "parent_ownership = [\"obligation\", \"oracle\", \"validation plane\", \"Expected Observation\", \"necessary verification\", \"mutation applicability\", \"finding adjudication\", \"Unit acceptance\"]"
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-gate-correction-2a7341e9fbde]
-kind = "requires"
-slice = "impl-lead-test-gate-policy"
-pattern = "correction = \"implementation correction; revalidate affected evidence per Unit Lifecycle\""
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-gate-control-40014ae676e8]
-kind = "requires"
-slice = "impl-lead-test-gate-flow"
-pattern = "changed test artifact がない場合は `not-applicable` を返す。"
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-gate-control-5cdae5bcd716]
-kind = "requires"
-slice = "impl-lead-test-gate-flow"
-pattern = "fresh / context-isolated な `test-coverage-reviewer` と `test-validity-reviewer` を起動し、read-only / report-only で finding Data を回収する。"
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-gate-control-e4408874f7bb]
-kind = "requires"
-slice = "impl-lead-test-gate-flow"
-pattern = "両結果を `parent-adjudication-required` として親へ返す。"
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-codex-fresh-test-reviewer-invocation]
-kind = "occurrences"
-pattern = 'fresh test reviewer を起動する場合は `fork_turns = "none"` を指定する。'
-count = 1
-paths = ["plugins/codex/skills/impl-lead/references/test-gate.md"]
-applies_to = ["codex"]
-
 [contracts.impl-lead-plan-consumption-6067d6b04edf]
 kind = "requires"
 slice = "impl-lead-plan-consumption"
 pattern = "親は準備済み委譲計画の分解・担当・引継ぎ方針を保持し、無条件に Unit Design や委譲計画を作り直さない。"
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-test-counterexamples]
-kind = "occurrences"
-pattern = '''親は共有基準に従う coverage の見逃し・欠落と validity の識別能力・正当変種の誤拒否を合わせ、双方向の反例と counterevidence を受入判断へ反映する。制約の原因と誤拒否の影響が同じ finding は重複を整理する。各 reviewer に両方向の網羅を課さず、obligation / Expected Observation と finding 採否は親に残す。静的確認、実行を要する疑い、材料不足を区別し、必要な実証の不足は Pass で埋めない。'''
-count = 1
-paths = ["plugins/claude/skills/impl-lead/references/test-gate.md", "plugins/codex/skills/impl-lead/references/test-gate.md", "plugins/cursor/skills/impl-lead/references/test-gate.md"]
 applies_to = ["claude", "codex", "cursor"]
 
 [contracts.impl-lead-verification-gate-variant-directions-12eb6710857e]
@@ -287,18 +201,17 @@ slice = "impl-lead-verification-gate-applicability"
 pattern = '''すべての終了経路で、後続の修正・review・commit より前に baseline byte / diff と owned dirty state を復元して確認する。task-owned かつ安全に完全復元できる範囲だけを一時変更し、mutation-only test / fixture / helper / config / dependency を candidate / deliverable に含めない。復元が不明なら後続の write / commit を止め、状態の evidence を残して stop-incomplete とする。mutation が安全に適用不能なら、その理由と代替 evidence が acceptance に十分か親が裁定し、不足なら accept しない。恒久的な contract mutation test を作らない。'''
 applies_to = ["claude", "codex", "cursor"]
 
-[contracts.impl-lead-unit-lifecycle-a2d9a389cda8]
+[contracts.impl-lead-unit-lifecycle-e5f46d272977]
 kind = "requires"
 slice = "impl-lead-unit-lifecycle"
-pattern = '''各 Unit は次の順で進める。Verification Gate、Risk Gate、Test Gate、Writing Gate を Acceptance Gates と呼ぶ。親が finding の採否と各 Gate の通過可否を裁定し、条件付き Gate の `not-applicable` と未実行・未解決を区別する。
+pattern = '''各 Unit は次の順で進める。Verification Gate、Risk Gate、Writing Gate を Acceptance Gates と呼ぶ。親が finding の採否と各 Gate の通過可否を裁定し、条件付き Gate の `not-applicable` と未実行・未解決を区別する。
 
 1. Implementation: `references/execution.md` により readiness、route、tier、context、Writable Scope、TDD、monitoring を確定して実装する。
-2. Verification Gate: `references/verification-gate.md` により全 Unit の AC に対する保証と evidence を確認する。
+2. Verification Gate: `references/verification-gate.md` により全 Unit の受入証拠と、変更した恒久テストの妥当性を別々に確認する。
 3. Risk Gate: concrete risk が受入判断を変え得る場合に限り、`references/risk-gate.md` により専門的観測と裁定を行う。external Action の safety / risk precondition は Action より前に確認する。
-4. Test Gate: changed test artifact がある場合に `references/test-gate.md` により coverage / validity を確認する。該当しない場合は `not-applicable` とする。
-5. Writing Gate: 全 Unit で `references/writing-gate.md` により成果物と親のコミットメッセージ案を確認する。
-6. Commit: 全 applicable Gate の有効な通過証拠が揃った後、確認済みの成果物とメッセージを親が一つの commit に固定する。
-7. Accepted: commit が成立し内容の一致を確認した場合だけ到達する Unit の終了状態とする。'''
+4. Writing Gate: 全 Unit で `references/writing-gate.md` により成果物と親のコミットメッセージ案を確認する。
+5. Commit: 全 applicable Gate の有効な通過証拠が揃った後、確認済みの成果物とメッセージを親が一つの commit に固定する。
+6. Accepted: commit が成立し内容の一致を確認した場合だけ到達する Unit の終了状態とする。'''
 applies_to = ["claude", "codex", "cursor"]
 
 [contracts.impl-lead-snapshot-integrity-aabc4dacbf0b]
@@ -378,4 +291,33 @@ applies_to = ["claude", "codex", "cursor"]
 kind = "requires"
 slice = "impl-lead-playbook-evidence"
 pattern = '''受入は合意済み保証に対する証拠の十分性と妥当性で裁定する。Playbook への準拠は受入条件にしない。TDD を適用した場合はその証拠を評価し、適用しなかった場合は代替証拠を評価する。TDD 未実施だけでは差し戻さず、必須証拠が不足する場合は通過させない。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.permanent-test-design-6914b72c2857]
+kind = "requires"
+slice = "permanent-test-design"
+pattern = '''1. 今後防ぎたい回帰と、その根拠となる合意済みの挙動を明確にする。
+2. その回帰を検出できる最小限の恒久テストを残す。
+3. 実装の細部を仕様として固定せず、正当な変更を誤拒否しない。
+4. 削除・変更・弱体化で必要な回帰検出能力を失わせない。
+5. 今回の確認にだけ必要な検証は一時検証とし、恒久化しない。
+
+| 今回の受入れに必要 | 今後の回帰防止に必要 | 取り扱い |
+| --- | --- | --- |
+| 必要 | 必要 | 恒久テスト |
+| 必要 | 不要 | 一時検証 |
+| 不要 | 必要 | 恒久テスト |
+| 不要 | 不要 | 追加しない・残さない |'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-lead-permanent-test-handoff-4c945d0d929d]
+kind = "requires"
+slice = "impl-lead-permanent-test-handoff"
+pattern = '''親は初回・修正・再試行の既存 handoff に `../../../references/permanent-test-design.md` の共通規範を含める。実装者は追加・変更・削除する恒久テストにこの規範を適用する。direct route でも同じ規範を使う。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-lead-verify-test-design-ee60bc274ebe]
+kind = "requires"
+slice = "impl-lead-verify-test-design"
+pattern = '''親は同じ Candidate Snapshot に対して、今回の受入証拠と、変更した恒久テストの維持価値・回帰検出能力を別々に裁定する。恒久テストは `../../../references/permanent-test-design.md` に従い、追加・変更・削除した範囲を確認する。'''
 applies_to = ["claude", "codex", "cursor"]
