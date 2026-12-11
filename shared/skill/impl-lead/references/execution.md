@@ -22,7 +22,15 @@ fresh Implementer を起動する場合は `fork_turns = "none"` を指定する
 
 fresh / continuation のどちらにも、元の Unit Data と指示、追加指示、base、現在の repository state / Candidate Snapshot、修正・再試行の対象と根拠、必要な surrounding context と検証条件を渡す。以前の判断は根拠を現状と照合してから利用する。handoff はさらに、`../../../references/writable-scope.md` の Writable Scope Method に従って親が確定した assignment / target membership を含む。実装方針、保証範囲、検証方法、finding の採否、受け入れは親が所有する。Implementer に assignment の推測や暗黙拡張をさせない。追加 region が Unit scope 内なら親が explicit assignment update と target membership を確定して再 handoff し、Unit scope の拡張を要するなら update せず `stop-incomplete` とする。
 
-Implementer は Red → Green → Refactor で外部から観測可能な振る舞いを実装し、正常、境界、異常、failure path、side effect の order / retry / partial failure / idempotency を applicable な範囲で検証する。meaningful Red が成立しない変更では failing test を捏造せず、pre-change evidence、理由、alternative verification を返す。commit は `impl-lead` 親が所有し、Implementer は commit しない。
+<!-- @contract impl-lead-playbook-handoff -->
+親は実装開始時に `../../../references/implementation-playbooks.md` を参照し、選択済みの Playbook を適用する。初回委譲、修正、再試行では同じ Playbook 名と対応する短い指示を渡す。Bug Fix では TDD 適用条件も引き継ぐ。direct route でも同じ規定を適用する。Playbook 未記載の既存計画は共通規則で進め、未記載だけを readiness 不足としない。明示された未知の名称や矛盾する選択は、範囲や要件を変えず上流に確認する。
+<!-- @/contract -->
+
+<!-- @contract impl-lead-permanent-test-handoff -->
+親は初回・修正・再試行の既存 handoff に `../../../references/permanent-test-design.md` の共通規範を含める。実装者は追加・変更・削除する恒久テストにこの規範を適用する。direct route でも同じ規範を使う。
+<!-- @/contract -->
+
+Bug Fix の TDD 適用は Playbook の共通定義に従う。それ以外では、Implementer は Red → Green → Refactor で外部から観測可能な振る舞いを実装する。全 Playbook と共通経路で、正常、境界、異常、failure path、side effect の order / retry / partial failure / idempotency を applicable な範囲で検証する。meaningful Red が成立しない変更では failing test を捏造せず、pre-change evidence、理由、alternative verification を返す。commit は `impl-lead` 親が所有し、Implementer は commit しない。
 
 ## Monitoring
 

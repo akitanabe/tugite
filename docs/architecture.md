@@ -240,9 +240,15 @@ Unit の8 field と担当・route 等の実行計画情報を区別する。規�
 
 `impl-lead` は準備済み委譲文書を消費し、現時点の readiness / authority / state を確認して依存順に直列実行する。
 委譲計画が未作成の場合だけ impl-plan の責務を利用する。準備済み計画を無条件に再作成せず、前提不一致は明示して停止する。
-impl-lead が dispatch と monitoring を担い、各 Unit を Implementation → Verification Gate → Risk Gate（該当時）→ Test Gate（該当時）→ Writing Gate → Commit → Accepted の順で進める。Gate は未コミット Candidate Snapshot を観測し、修正の影響を受けた証拠だけを再確認する。Writing Gate に渡したメッセージと確認済み成果物を親が一つの commit に固定し、一致確認後に Accepted とする。run-wide final verification と integration / closeout は全 Unit の受入後に扱う。
+impl-lead が dispatch と monitoring を担い、各 Unit を Implementation → Verification Gate → Risk Gate（該当時）→ Writing Gate → Commit → Accepted の順で進める。Gate は未コミット Candidate Snapshot を観測し、修正の影響を受けた証拠だけを再確認する。Writing Gate に渡したメッセージと確認済み成果物を親が一つの commit に固定し、一致確認後に Accepted とする。run-wide final verification と integration / closeout は全 Unit の受入後に扱う。
 初回実装・修正・再試行は fresh が既定で、引き継ぎにくい現在の状態を保持する必要と理由があるときだけ continuation を選ぶ。親が実行時の根拠と現在の状態を引き継ぎ、受け入れを裁定する。
-Verification Gate は通常の検証で証拠が足りないときに保証に応じた一時検証を選ぶ。検出事項は合意済み保証との関係から裁定し、範囲の不足の可能性や範囲外の問題は根拠付きで完了報告する。
+Verification Gate は通常の検証で証拠が足りないときに保証に応じた一時検証を選ぶ。親は今回の受入証拠と、追加・変更・削除した恒久テストの維持価値・回帰検出能力を別々に裁定する。恒久テストの設計規範は実装者と Verification Gate が共有する。検出事項は合意済み保証との関係から裁定し、範囲の不足の可能性や範囲外の問題は根拠付きで完了報告する。
+
+### Work Unit Playbooks
+
+impl-plan は WU を具体化する際に主目的に沿った Playbook を一つ選び、8 field はそのまま引き継ぎ情報に選択を記す。impl-lead は実装時に短い指示を適用し、修正・再試行にも渡す。未記載の計画は共通規則で実行できる。Bug Fix の TDD は再現テストの実用性と修正前後の代替証拠に照らして適用し、Verification Gate は合意済み保証の証拠で受入を裁定する。
+
+短い作業別の方向付けという設計は Lauren Tan の [pstack Playbooks（MIT）](https://github.com/cursor/plugins/tree/8b41f6814e682e6c9614ab8537724a0dc72bdc3a/pstack/skills/poteto-mode/playbooks) に着想を得た。指示文は Tugite の WU と受入境界に合わせて独自に記述した。
 
 ### explain-code と review-propose
 

@@ -72,6 +72,12 @@ Implementation Unit Data は 委譲文書と実行時に共有する意味 Data 
 - `verification`: Acceptance Criteria ごとの focused verification と必要な run-wide final gate。
 <!-- @/contract -->
 
+## Work Unit の Playbook
+
+<!-- @contract impl-plan-playbook-selection -->
+各 Work Unit（WU）の定義時に、`../../references/implementation-playbooks.md` の選択条件を主目的に照らし、一つの Playbook を選ぶ。選択に沿って既存要求に基づく実装範囲、保証対象、検証方法を具体化し、委譲文書の各 WU の引き継ぎ情報に Playbook 名を明示する。Unit Data の8 field と WU 記法を維持する。Playbook のためだけに分割せず、詳細な選択理由や複数案比較は求めない。
+<!-- @/contract -->
+
 ## 担当と実行計画
 
 default は delegation である。責任境界と検証が狭く parent context から分離する利得がなく、delegation overhead が明白に上回る局所変更だけ direct execution を選べる。Human の route / model / agent constraint は優先する。
@@ -86,7 +92,7 @@ residual design judgment、reasoning difficulty、誤った場合の rework と�
 
 ## 委譲文書と停止
 
-元プランの identity と対応箇所、各 Unit の8 field、担当・引継ぎ情報、依存順、先行成果・repository・環境の前提、共有 surface の制約、完了条件・検証方法を辿れる文書を返す。
+元プランの identity と対応箇所、各 Unit の8 field、担当・引継ぎ情報（選択した Playbook 名を含む）、依存順、先行成果・repository・環境の前提、共有 surface の制約、完了条件・検証方法を辿れる文書を返す。
 全体規模と分担を Human が確認・変更できるよう理由を説明する。固定レイアウトや新しい永続台帳は要求しない。
 `../../references/human-facing-projection.md` を適用し、意味保持を確認する。保存は明示された destination / write authority に従う。
 文書を返して停止し、実装・実行管理・source / test / config の変更・公開を開始しない。Human が確認できる地点を作ることを毎回の固定承認手続きと混同しない。

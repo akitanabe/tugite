@@ -26,9 +26,23 @@ mutation evidence は behavior、test、executable contract に applicable な�
 
 changed test artifact は normal、boundary、error / exception、side-effect failure の applicable case、observable What、oracle independence、削除・skip・弱体化、mock / stub leakage を確認する。Gunte predicate は empty / overbroad slice、decoy、custom parser、Gunte 自身の projection / serialization / drift 保証との重複を避ける。
 
-Verification Gate は diff 全体について AC coverage、scope / exclude、responsibility boundary、dependencies、TDD evidence、side-effect safety、focused / related verification、baseline failure と未実行事項を一次確認する。missing evidence は reviewer で補わない。
+Verification Gate は diff 全体について AC coverage、scope / exclude、responsibility boundary、dependencies、適用した場合の TDD evidence または代替証拠、side-effect safety、focused / related verification、baseline failure と未実行事項を一次確認する。missing evidence は reviewer で補わない。
 
-Test Gate は changed test artifact の追加観測であり、Verification Gate を代替しない。obligation、oracle、validation plane、Expected Observation、necessary verification、mutation applicability と最終 adjudication は親が所有する。
+親がこの Gate を直接実行する。テストの妥当性を裁定するための独立の reviewer は起動しない。obligation、oracle、validation plane、Expected Observation、necessary verification、mutation applicability と最終 adjudication は親が所有する。
+
+<!-- @contract impl-lead-playbook-evidence -->
+受入は合意済み保証に対する証拠の十分性と妥当性で裁定する。Playbook への準拠は受入条件にしない。TDD を適用した場合はその証拠を評価し、適用しなかった場合は代替証拠を評価する。TDD 未実施だけでは差し戻さず、必須証拠が不足する場合は通過させない。
+<!-- @/contract -->
+
+## 受入証拠と恒久テストの裁定
+
+<!-- @contract impl-lead-verify-test-design -->
+親は同じ Candidate Snapshot に対して、今回の受入証拠と、変更した恒久テストの維持価値・回帰検出能力を別々に裁定する。恒久テストは `../../../references/permanent-test-design.md` に従い、追加・変更・削除した範囲を確認する。
+<!-- @/contract -->
+
+受入証拠の判断では、期待値を合意済みの挙動と照合し、対象の誤挙動を識別できるか、削除や弱体化で必要な証拠が失われていないかを確認する。足りない観測を特定して判定に必要な最小限の検証を行う。証拠が十分なら追加を求めない。
+
+恒久テストの判断では、維持すべき回帰に対する検出漏れと、正当な変種の誤拒否を既存の根拠と反例に照らす。最初から恒久テストとして書かれた探索も維持価値を確認する。受入証拠が十分でも、必要な回帰検出能力の喪失や変更テストの規範不適合は修正する。広い探索に維持の根拠がなければ必要最小限に整理し、無関係な既存スイートの棚卸しは行わない。既存テストは必要な受入証拠として参照できる。production-only / no-change では恒久テスト差分の確認は非適用でも、受入証拠の確認は必要である。
 
 ## Transient Acceptance Verification
 
@@ -51,7 +65,7 @@ Test Gate は changed test artifact の追加観測であり、Verification Gate
 
 採用前に、観測と前提の妥当性、合意済みの要求・不変条件・責務・境界との関係を親が確認する。入力・操作・状態の正当性を独立した要求から判断する。不正状態でも実装が不変条件を破って作れるならその生成原因を修正する。検証モデルや前提だけが不正状態を作るなら検証を修正する。
 
-合意済み保証に欠陥があれば原因を修正し再検証する。合意済み保証の必須証拠不足、テストの見逃し・誤拒否には必要な検証・永続テストを改善する。保証対象外の変異や成立しない仮定のために実装・テストを足さない。guard、重複 validation、retry、抽象化、テストを追加する前に、既存構造の修正・削除で保証を回復できるか確認する。指標改善のためだけの追加、範囲外 refactoring、無条件な横展開は行わない。
+合意済み保証に欠陥があれば原因を修正し再検証する。合意済み保証の必須証拠不足には必要な検証を行い、恒久テストの見逃し・誤拒否や規範不適合は必要な範囲で修正する。必須証拠の不足や必要な回帰検出能力の喪失が残る状態では通過させない。保証対象外の変異や成立しない仮定のために実装・テストを足さない。guard、重複 validation、retry、抽象化、テストを追加する前に、既存構造の修正・削除で保証を回復できるか確認する。指標改善のためだけの追加、範囲外 refactoring、無条件な横展開は行わない。
 
 <!-- @contract impl-lead-report-scope-findings -->
 保証・検証範囲に不足がある可能性や範囲外の有意な問題は、内容と根拠を既存の完了報告へ残す。未確認の懸念は確認済み欠陥と区別し、合意済み保証の必須証拠不足と混同しない。これらの発見から保証・実装範囲や完了阻害条件を独断で追加しない。合意済み要求の成立に不可欠な authority 外の対応は既存 authority gap / incomplete boundary に従う。
