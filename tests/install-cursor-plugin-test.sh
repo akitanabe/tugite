@@ -80,7 +80,7 @@ done
 
 assert_same "$source_repo/plugins/cursor/skills/impl-plan/references/implementation-unit-design.md" "$dest_dir/skills/impl-plan/references/implementation-unit-design.md"
 
-for reference in model-construction agentic-model-construction interactive-model-construction behavior-model-observation verification-topology reality-model-observation researcher-delegation writable-scope external-effects implementation-review permanent-test-design; do
+for reference in model-construction agentic-model-construction interactive-model-construction behavior-model-observation verification-topology reality-model-observation researcher-delegation writable-scope external-effects implementation-review permanent-test-design verification-judgment; do
   assert_same "$source_repo/plugins/cursor/references/$reference.md" "$dest_dir/references/$reference.md"
 done
 

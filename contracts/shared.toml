@@ -148,16 +148,16 @@ slice = "root-readme-title"
 pattern = "# Tugite"
 applies_to = ["root-readme"]
 
-[contracts.root-readme-risk-02ac6e9a5516]
+[contracts.root-readme-risk-ef7b8e8c67c9]
 kind = "requires"
 slice = "root-readme-risk"
-pattern = "レビュー担当は `plan-adversarial-reviewer`、`responsibility-boundary-reviewer`、`test-coverage-reviewer`、`test-validity-reviewer`、`over-engineering-reviewer`、`security-side-effect-reviewer`、`static-performance-reviewer`、`writing-principles-reviewer` です。`impl-lead` では親が Verification Gate で受入証拠と変更した恒久テストを別々に裁定します。`impl-review` でも変更テストには両レビューを適用し、修正候補として返します。その他の作業手順の起動条件は各 workflow に従い、`writing-principles-reviewer` は作業終了時の最終文章レビューに使います。"
+pattern = "レビュー担当は `plan-adversarial-reviewer`、`responsibility-boundary-reviewer`、`test-coverage-reviewer`、`test-validity-reviewer`、`over-engineering-reviewer`、`security-side-effect-reviewer`、`static-performance-reviewer`、`writing-principles-reviewer` です。`impl-lead` では親が Verification Gate で受入証拠と変更した恒久テストを別々に裁定します。`impl-review` では親が同じ品質判断基準で証拠と恒久テストを確認し、修正候補を返します。その他の作業手順の起動条件は各 workflow に従い、`writing-principles-reviewer` は作業終了時の最終文章レビューに使います。"
 applies_to = ["root-readme"]
 
-[contracts.readme-risk-directed-static-performance-reviewer-3c67aa33aa31]
+[contracts.readme-risk-directed-static-performance-reviewer-dd6f64e38a9d]
 kind = "requires"
 slice = "readme-risk-directed-static-performance-reviewer"
-pattern = "レビュー担当は `plan-adversarial-reviewer`、`responsibility-boundary-reviewer`、`test-coverage-reviewer`、`test-validity-reviewer`、`over-engineering-reviewer`、`security-side-effect-reviewer`、`static-performance-reviewer`、`writing-principles-reviewer` です。`impl-lead` では親が Verification Gate で受入証拠と変更した恒久テストを別々に裁定します。`impl-review` でも変更テストには両レビューを適用し、修正候補として返します。その他の作業手順の起動条件は各 workflow に従い、`writing-principles-reviewer` は作業終了時の最終文章レビューに使います。"
+pattern = "レビュー担当は `plan-adversarial-reviewer`、`responsibility-boundary-reviewer`、`test-coverage-reviewer`、`test-validity-reviewer`、`over-engineering-reviewer`、`security-side-effect-reviewer`、`static-performance-reviewer`、`writing-principles-reviewer` です。`impl-lead` では親が Verification Gate で受入証拠と変更した恒久テストを別々に裁定します。`impl-review` では親が同じ品質判断基準で証拠と恒久テストを確認し、修正候補を返します。その他の作業手順の起動条件は各 workflow に従い、`writing-principles-reviewer` は作業終了時の最終文章レビューに使います。"
 applies_to = ["claude", "codex", "cursor"]
 
 [contracts.cursor-readme-local-requires-aae0052f5b5a]
@@ -1171,13 +1171,13 @@ slice = "human-facing-projection-noflow"
 pattern = "固定 Procedure、Programmatic Flow、辞書置換器、読みやすさ validator、score、固定 schema は追加しません。"
 applies_to = ["claude", "codex", "cursor"]
 
-[contracts.repository-test-qa-route-boundary-ffea1cd6bb6b]
+[contracts.repository-test-qa-route-boundary-f395ba149d25]
 kind = "requires"
 slice = "repository-test-qa-route-boundary"
 pattern = '''`impl-lead` では親が Verification Gate で受入証拠と変更した恒久テストを裁定し、恒久テストには共通の `shared/permanent-test-design.md` を適用します。
 `test-verify` で test artifact を追加・変更・削除する場合は、専用の
 `test-acceptance-gate` に従い両 reviewer の観測と direct owner の adjudication を受入前に必須とします。
-production-only / no-change は変更テスト受入の対象外です。`impl-review` は同じ changed-test 適用条件で両 reviewer を用い、受入や修正を行わず修正表を返します。その他の workflow は concrete risk に基づく任意の追加観測として reviewer を選択します。
+production-only / no-change は変更テスト受入の対象外です。`impl-review` は親が共通判断基準で Verification Review を直接行い、受入や修正を行わず修正表を返します。その他の workflow は concrete risk に基づく任意の追加観測として reviewer を選択します。
 baseline self-QA、obligation、oracle、validation plane、最終 adjudication は route の QA owner が所有します。
 `impl-lead` では親、`test-verify` では direct owner が担い、共通 baseline は Unit / parent-worker hierarchy を要求しません。'''
 applies_to = ["repository-guidelines", "agents-guidance"]
@@ -1191,7 +1191,7 @@ applies_to = ["codex"]
 assertions = [
   { path = "description", op = "equals", value = "Tugite workflows: explain-code, walkthrough-assist, plan-align, review-propose, impl-plan, impl-review, impl-lead, test-report, test-verify, visualize-that. Supporting workers, reviewers, and advisors are included." },
   { path = "interface.longDescription", op = "equals", value = "Tugite workflows: explain-code, walkthrough-assist, plan-align, review-propose, impl-plan, impl-review, impl-lead, test-report, test-verify, visualize-that. Supporting workers, reviewers, and advisors are included." },
-  { path = "interface.defaultPrompt", op = "list_order", value = ["Use $visualize-that only when explicitly requested; turn arbitrary supplied material into meaning-preserving standalone visual HTML, then return verified or render-unverified according to available launch, capture, and actual inspection capability.", "Use $test-report when explicitly requested or when the user clearly wants to understand a specified set of tests; report semantically aggregated verification scope with decision-relevant conditions, boundaries, expected results, and traceable evidence and grounded static findings separately from runtime hypotheses and unknowns, with selectable handoff, without editing or running tests.", "Use $test-verify only when explicitly requested; revalidate a report or direct bounded target, verify from grounded runtime evidence, repair only authorized target-causal Problems, apply changed-test acceptance and Completion Gate when applicable, and run final verification. No-change needs no change review or empty commit; commit authority is separate from verification.", "Use $install-custom-agents to check, install, or update the bundled custom agents.", "Use $explain-code only when explicitly requested. Present the feature overview and semantic processing flow first, then a compact actual execution path, then the detailed explanation of meaningful processing units. Preserve execution order, call nesting, meaningful inline processing, continuation after returns, and termination or response. Explain the units and their roles, conditions, and effects, grounded in the relevant code even across function boundaries or within mixed responsibilities. Distinguish runtime observations, intent, test expectations, and unknowns; stop after the explanation.", "Use $review-propose only when explicitly requested. Preserve the original plan; return a coherent alternative and grounded comparison for Human choice, without adopting or implementing it.", "Use $impl-plan only when explicitly requested. Concretize the supplied plan into faithful serial implementation units and delegation documents for Human inspection; stop before implementation.", "Use $impl-review only when explicitly requested. Review the designated or context-grounded implementation diff using shared specialist, test, and writing criteria; return a correction table and stop before changes.", "Use $impl-lead only when explicitly requested to execute prepared delegation documents after live readiness checks, with Acceptance Gates on uncommitted snapshots before each Unit commit, final verification, and safe integration.", "Use $walkthrough-assist only when explicitly requested. Reuse current explain-code or test-report results, create missing foundations, and update only affected parts. Walk through meaningful units with Human questions, scope choice, next, skip, and stop. Keep findings and unresolved contradictions; explanation and skip are not approval. Do not edit source or tests or start test-verify.", "Use $plan-align only when explicitly requested. Propose a provisional software implementation outline, align necessity, tolerated failures, and behavioral guarantees with Human through concise flows, and maintain one current plan. Preserve important unknowns and stop before implementation, verification, or delegation planning."] },
+  { path = "interface.defaultPrompt", op = "list_order", value = ["Use $visualize-that only when explicitly requested; turn arbitrary supplied material into meaning-preserving standalone visual HTML, then return verified or render-unverified according to available launch, capture, and actual inspection capability.", "Use $test-report when explicitly requested or when the user clearly wants to understand a specified set of tests; report semantically aggregated verification scope with decision-relevant conditions, boundaries, expected results, and traceable evidence and grounded static findings separately from runtime hypotheses and unknowns, with selectable handoff, without editing or running tests.", "Use $test-verify only when explicitly requested; revalidate a report or direct bounded target, verify from grounded runtime evidence, repair only authorized target-causal Problems, apply changed-test acceptance and Completion Gate when applicable, and run final verification. No-change needs no change review or empty commit; commit authority is separate from verification.", "Use $install-custom-agents to check, install, or update the bundled custom agents.", "Use $explain-code only when explicitly requested. Present the feature overview and semantic processing flow first, then a compact actual execution path, then the detailed explanation of meaningful processing units. Preserve execution order, call nesting, meaningful inline processing, continuation after returns, and termination or response. Explain the units and their roles, conditions, and effects, grounded in the relevant code even across function boundaries or within mixed responsibilities. Distinguish runtime observations, intent, test expectations, and unknowns; stop after the explanation.", "Use $review-propose only when explicitly requested. Preserve the original plan; return a coherent alternative and grounded comparison for Human choice, without adopting or implementing it.", "Use $impl-plan only when explicitly requested. Concretize the supplied plan into faithful serial implementation units and delegation documents for Human inspection; stop before implementation.", "Use $impl-review only when explicitly requested. Assess evidence and changed permanent tests using shared verification criteria. Use risk-directed and writing observations on the same snapshot, then return a read-only correction table.", "Use $impl-lead only when explicitly requested to execute prepared delegation documents after live readiness checks, with Acceptance Gates on uncommitted snapshots before each Unit commit, final verification, and safe integration.", "Use $walkthrough-assist only when explicitly requested. Reuse current explain-code or test-report results, create missing foundations, and update only affected parts. Walk through meaningful units with Human questions, scope choice, next, skip, and stop. Keep findings and unresolved contradictions; explanation and skip are not approval. Do not edit source or tests or start test-verify.", "Use $plan-align only when explicitly requested. Propose a provisional software implementation outline, align necessity, tolerated failures, and behavioral guarantees with Human through concise flows, and maintain one current plan. Preserve important unknowns and stop before implementation, verification, or delegation planning."] },
 ]
 
 [contracts.public-workflow-claude-cursor-metadata]
@@ -1203,3 +1203,21 @@ applies_to = ["claude", "cursor"]
 assertions = [
   { path = "description", op = "equals", value = "Tugite workflows: explain-code, walkthrough-assist, plan-align, review-propose, impl-plan, impl-review, impl-lead, test-report, test-verify, visualize-that. Supporting workers, reviewers, and advisors are included." },
 ]
+
+[contracts.verification-judgment-axes-b196ffdf0caf]
+kind = "requires"
+slice = "verification-judgment-axes"
+pattern = '''同じ Snapshot・比較元・合意済みの要求と制約・利用可能な証拠に対して、検証証拠の十分性と、変更した恒久テストの妥当性を別々に判断する。production-only / no-change でも証拠の十分性を確認し、恒久テスト差分の判断だけを非適用とする。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.verification-judgment-mutation-bea420e31645]
+kind = "requires"
+slice = "verification-judgment-mutation"
+pattern = '''mutation evidence は behavior、test、executable contract に applicable な場合だけ必須とする。親は検証方向と必要な evidence を選び、要求違反の変種では obligation の meaningful violation を対応する assertion が検出するか、正当変種では独立した要求・契約を満たす変更を誤拒否しないかを別々に確認する。正当性は対象 test や現実装だけから導出せず、provenance / 適用範囲と成立条件を保持する。outside-slice decoy が誤反応しないことも applicable な場合に確認する。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.verification-judgment-scope-b69627bc3305]
+kind = "requires"
+slice = "verification-judgment-scope"
+pattern = '''受入証拠が十分でも、必要な回帰検出能力の不足・喪失や変更テストの規範不適合には、必要最小限の恒久テストの修正を特定する。範囲外の有意な問題、任意改善、未確認の懸念は根拠と確認状態を残し、合意済み保証の欠陥や必須証拠不足と区別する。検出した問題から保証・実装範囲を独断で広げない。'''
+applies_to = ["claude", "codex", "cursor"]

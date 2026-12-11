@@ -187,7 +187,7 @@ test artifact が意図した失敗を検出する妥当性を、caller が与�
 `impl-lead` では親が Verification Gate で受入証拠と変更した恒久テストを裁定し、恒久テストには共通の `shared/permanent-test-design.md` を適用します。
 `test-verify` で test artifact を追加・変更・削除する場合は、専用の
 `test-acceptance-gate` に従い両 reviewer の観測と direct owner の adjudication を受入前に必須とします。
-production-only / no-change は変更テスト受入の対象外です。`impl-review` は同じ changed-test 適用条件で両 reviewer を用い、受入や修正を行わず修正表を返します。その他の workflow は concrete risk に基づく任意の追加観測として reviewer を選択します。
+production-only / no-change は変更テスト受入の対象外です。`impl-review` は親が共通判断基準で Verification Review を直接行い、受入や修正を行わず修正表を返します。その他の workflow は concrete risk に基づく任意の追加観測として reviewer を選択します。
 baseline self-QA、obligation、oracle、validation plane、最終 adjudication は route の QA owner が所有します。
 `impl-lead` では親、`test-verify` では direct owner が担い、共通 baseline は Unit / parent-worker hierarchy を要求しません。
 reviewer の Pass、Gunte check の結果、または文章の配置そのものを受入根拠にせず、applicable mutation

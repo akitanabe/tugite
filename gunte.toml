@@ -25,6 +25,7 @@ files = [
   "shared/implementation-review.md",
   "shared/implementation-playbooks.md",
   "shared/permanent-test-design.md",
+  "shared/verification-judgment.md",
   "shared/skill/impl-review/SKILL.md",
   "declarations/codex/skills/impl-review/openai.yaml",
   "shared/skill/impl-plan/SKILL.md",
@@ -801,5 +802,23 @@ header = "<!-- Generated from shared/. Do not edit directly. -->"
 [[targets.cursor.rules]]
 match = "shared/permanent-test-design.md"
 path = "references/permanent-test-design.md"
+profile = "markdown-v1"
+header = "<!-- Generated from shared/. Do not edit directly. -->"
+
+[[targets.claude.rules]]
+match = "shared/verification-judgment.md"
+path = "references/verification-judgment.md"
+profile = "markdown-v1"
+header = "<!-- Generated from shared/. Do not edit directly. -->"
+
+[[targets.codex.rules]]
+match = "shared/verification-judgment.md"
+path = "references/verification-judgment.md"
+profile = "markdown-v1"
+header = "<!-- Generated from shared/. Do not edit directly. -->"
+
+[[targets.cursor.rules]]
+match = "shared/verification-judgment.md"
+path = "references/verification-judgment.md"
 profile = "markdown-v1"
 header = "<!-- Generated from shared/. Do not edit directly. -->"

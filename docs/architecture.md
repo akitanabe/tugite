@@ -272,7 +272,7 @@ Humanの次・skip・終了を受け付け、説明済みと妥当性の判断�
 
 `impl-review` は明示対象、保持 context、必要時の Human 確認の順で実装済み差分を特定する。
 `shared/implementation-review.md` は impl-lead と共有する観点・適用条件・入力・指摘処理の正本であり、実行・受入工程を所有しない。
-専門 review は具体的 risk に応じ、変更テストには coverage / validity を適用し、writing review も行う。修正表を返して変更前に停止する。
+Verification Review は親が直接行い、Verification Gate と共通の `shared/verification-judgment.md` に従って、証拠の十分性と変更した恒久テストを別々に判断する。具体的な risk に応じた専門観測と Writing Review は同じ Snapshot を読み取り専用で確認する。親は未確認事項と修正候補を表にまとめ、Human の判断前に停止する。
 
 調査・初期プラン作成は通常のエージェントへ依頼する。これらは用途別の入口であり、固定の自動実行チェーンではない。
 

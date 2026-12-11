@@ -16,10 +16,10 @@ writing review と changed-test coverage / validity は別の適用条件を持�
 
 ## Changed-test applicability and evidence
 
-`test-verify` と `impl-review` は、差分に automated test、fixture、oracle、executable test contract の追加・変更・削除があれば、`test-coverage-reviewer` と `test-validity-reviewer` の両方を適用する。
+`test-verify` は、差分に automated test、fixture、oracle、executable test contract の追加・変更・削除があれば、`test-coverage-reviewer` と `test-validity-reviewer` の両方を適用する。
 skip / assertion 弱体化、Gunte predicate / contract、EVAL case も含む。test-only は applicable、production-only / no-change は not-applicable で、既存テスト全体の再審査へ広げない。
 not-applicable は実装のテストが十分という判定ではない。
-`impl-lead` では親が Verification Gate 内で受入証拠と恒久テストを裁定する。両 reviewer の起動をその裁定の必須条件にしない。
+`impl-lead` の Verification Gate と `impl-review` の Verification Review では親が `verification-judgment.md` を使って直接裁定する。
 
 共通 packet に changed artifact 一覧、Expected Observation、test execution evidence、mutation applicability と applicable mutation evidence、fixture の authoritative source と input consistency を確認する context を加える。
 coverage は主に必要な observable behavior と test artifact の対応・欠落、要求違反でも成功する反例を観測する。validity は主に oracle の識別能力と、独立した契約を満たす正当変種でも失敗する反例を観測する。両者の専門観測を合わせて双方向を扱い、各 reviewer に双方の網羅を要求せず専門外の重要な発見も保持する。

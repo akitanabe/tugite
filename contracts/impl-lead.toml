@@ -78,12 +78,6 @@ slice = "impl-lead-verification-gate-applicability"
 pattern = "meaningful Red または changed behavioral test の妥当性を acceptance evidence に使う場合だけ BMO を適用する。"
 applies_to = ["claude", "codex", "cursor"]
 
-[contracts.impl-lead-verification-gate-mutation-applicability-fae57abd5ed0]
-kind = "requires"
-slice = "impl-lead-verification-gate-applicability"
-pattern = "mutation evidence は behavior、test、executable contract に applicable な場合だけ必須とする。"
-applies_to = ["claude", "codex", "cursor"]
-
 [contracts.impl-lead-final-verification-a7bdf3865161]
 kind = "requires"
 slice = "impl-lead-final-verification"
@@ -181,12 +175,6 @@ applies_to = ["claude", "codex", "cursor"]
 kind = "requires"
 slice = "impl-lead-plan-consumption"
 pattern = "親は準備済み委譲計画の分解・担当・引継ぎ方針を保持し、無条件に Unit Design や委譲計画を作り直さない。"
-applies_to = ["claude", "codex", "cursor"]
-
-[contracts.impl-lead-verification-gate-variant-directions-12eb6710857e]
-kind = "requires"
-slice = "impl-lead-verification-gate-applicability"
-pattern = '''mutation evidence は behavior、test、executable contract に applicable な場合だけ必須とする。親は検証方向と必要な evidence を選び、要求違反の変種では obligation の meaningful violation を対応する assertion が検出するか、正当変種では独立した要求・契約を満たす変更を誤拒否しないかを別々に確認する。正当性は対象 test や現実装だけから導出せず、provenance / 適用範囲と成立条件を保持する。outside-slice decoy が誤反応しないことも applicable な場合に確認する。'''
 applies_to = ["claude", "codex", "cursor"]
 
 [contracts.impl-lead-verification-gate-variant-identity-3efa940494d9]
@@ -287,10 +275,10 @@ slice = "impl-lead-playbook-handoff"
 pattern = '''親は実装開始時に `../../../references/implementation-playbooks.md` を参照し、選択済みの Playbook を適用する。初回委譲、修正、再試行では同じ Playbook 名と対応する短い指示を渡す。Bug Fix では TDD 適用条件も引き継ぐ。direct route でも同じ規定を適用する。Playbook 未記載の既存計画は共通規則で進め、未記載だけを readiness 不足としない。明示された未知の名称や矛盾する選択は、範囲や要件を変えず上流に確認する。'''
 applies_to = ["claude", "codex", "cursor"]
 
-[contracts.impl-lead-playbook-evidence-06e6ecf1ebb9]
+[contracts.impl-lead-playbook-evidence-7614165a3c81]
 kind = "requires"
 slice = "impl-lead-playbook-evidence"
-pattern = '''受入は合意済み保証に対する証拠の十分性と妥当性で裁定する。Playbook への準拠は受入条件にしない。TDD を適用した場合はその証拠を評価し、適用しなかった場合は代替証拠を評価する。TDD 未実施だけでは差し戻さず、必須証拠が不足する場合は通過させない。'''
+pattern = '''TDD を適用した場合はその証拠を評価し、適用しなかった場合は代替証拠を評価する。TDD 未実施だけでは差し戻さず、必須証拠が不足する場合は通過させない。'''
 applies_to = ["claude", "codex", "cursor"]
 
 [contracts.permanent-test-design-6914b72c2857]
@@ -316,8 +304,8 @@ slice = "impl-lead-permanent-test-handoff"
 pattern = '''親は初回・修正・再試行の既存 handoff に `../../../references/permanent-test-design.md` の共通規範を含める。実装者は追加・変更・削除する恒久テストにこの規範を適用する。direct route でも同じ規範を使う。'''
 applies_to = ["claude", "codex", "cursor"]
 
-[contracts.impl-lead-verify-test-design-ee60bc274ebe]
+[contracts.impl-lead-verify-test-design-eb24d2873e30]
 kind = "requires"
 slice = "impl-lead-verify-test-design"
-pattern = '''親は同じ Candidate Snapshot に対して、今回の受入証拠と、変更した恒久テストの維持価値・回帰検出能力を別々に裁定する。恒久テストは `../../../references/permanent-test-design.md` に従い、追加・変更・削除した範囲を確認する。'''
+pattern = '''親は同じ Candidate Snapshot に対して、`../../../references/verification-judgment.md` を適用し、今回の受入証拠と変更した恒久テストを別々に裁定する。'''
 applies_to = ["claude", "codex", "cursor"]

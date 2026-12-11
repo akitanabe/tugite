@@ -21,13 +21,14 @@ base と対象を安全に確定できなければ確認する。検証証拠の
 
 ## 三つのレビュー
 
-`../../references/implementation-review.md` を読み、共通 input packet、専門 reviewer 選択、changed-test applicability / evidence、writing review、finding handling を適用する。
-専門観点は具体的な risk に応じて選び、changed test artifact があれば coverage / validity の両 reviewer を用いる。writing reviewer は対象全体の記法を観測する。
-reviewer は独立 context で同じ対象を read-only / report-only で確認する。必要な reviewer が利用できなければ、その観点は未確認と明示する。
-共有基準の適用は Verification Gate、Unit 受入、commit 確定や impl-lead の全工程完了を意味しない。実装単位の再分解・再委譲は行わない。
+Verification Review は親が直接行い、`../../references/verification-judgment.md` を適用する。この判断のための独立 reviewer を起動しない。
 
-対象が途中で変わった場合は影響を確認し、古い結果を現状のレビュー完了としない。修正後の再レビューも現在の対象状態と影響した観点を確認する。
-レビューのための恒久的な test 変更や mutation を自動実施しない。既存実行証拠の参照と今回実行した確認を区別する。
+合意済みの要求を根拠に、実施済み証拠・今回の読み取り確認・未実行・未確認を区別する。必要な mutation 等の実施証拠が不足する場合は修正表で検証を提案する。既存の BMO を根拠として使う場合も、観測または提案と実行を区別する。
+
+Risk Review は修正推奨を変え得る concrete risk に応じて specialist を選ぶ。Writing Review は既存の writing reviewer と観測条件に従う。両方に `../../references/implementation-review.md` の共通 packet と裁定を適用し、reviewer は fresh / context-isolated、read-only / report-only で同一 Snapshot を観測する。
+fresh reviewer を起動する場合は `fork_turns = "none"` を指定する。
+
+必要な reviewer が利用できなければその観点は未確認とする。対象が途中で変わった場合は影響を確認し、古い結果を現状のレビュー完了としない。いずれの観点も Human への修正提案のために用いる。
 
 ## 修正表と停止
 
@@ -41,4 +42,4 @@ caller が根拠を確認し、重複・競合・依存を整理して推奨を�
 
 指摘なしの場合も確認範囲と限界を示す。件数を増やすことを目的にせず、Pass や指摘なしから全体の正しさ・検証完了を保証しない。
 `../../references/human-facing-projection.md` を適用して意味保持を確認し、修正表を返したところで停止する。
-コード・テスト・設定の変更、commit・push・merge を行わない。Human が採用・見送り・再検討を判断し、その後の依頼が修正と必要な検証の authority になる。
+レビューは読み取り専用とし、コード・テスト・設定・index・作業ツリーを変更しない。mutation や一時検証のための変更と復元、commit・push・merge、修正・受入を行わない。Human が採用・見送り・再検討を判断し、その後の依頼が修正と必要な検証の authority になる。

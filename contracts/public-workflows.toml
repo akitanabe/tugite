@@ -175,3 +175,35 @@ applies_to = ["codex"]
 assertions = [
   { path = "policy.allow_implicit_invocation", op = "equals", value = false },
 ]
+
+[contracts.impl-review-verification-review-ce79868d1ee5]
+kind = "requires"
+slice = "impl-review-verification-review"
+pattern = '''Verification Review は親が直接行い、`../../references/verification-judgment.md` を適用する。この判断のための独立 reviewer を起動しない。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-review-specialist-review-a48d9c6c289b]
+kind = "requires"
+slice = "impl-review-specialist-review"
+pattern = '''Risk Review は修正推奨を変え得る concrete risk に応じて specialist を選ぶ。Writing Review は既存の writing reviewer と観測条件に従う。両方に `../../references/implementation-review.md` の共通 packet と裁定を適用し、reviewer は fresh / context-isolated、read-only / report-only で同一 Snapshot を観測する。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-review-read-only-2b6d5070e34f]
+kind = "requires"
+slice = "impl-review-read-only"
+pattern = '''レビューは読み取り専用とし、コード・テスト・設定・index・作業ツリーを変更しない。mutation や一時検証のための変更と復元、commit・push・merge、修正・受入を行わない。Human が採用・見送り・再検討を判断し、その後の依頼が修正と必要な検証の authority になる。'''
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-review-verification-is-parent-owned-coverage]
+kind = "occurrences"
+pattern = "test-coverage-reviewer"
+count = 0
+paths = ["plugins/claude/skills/impl-review/SKILL.md", "plugins/codex/skills/impl-review/SKILL.md", "plugins/cursor/skills/impl-review/SKILL.md"]
+applies_to = ["claude", "codex", "cursor"]
+
+[contracts.impl-review-verification-is-parent-owned-validity]
+kind = "occurrences"
+pattern = "test-validity-reviewer"
+count = 0
+paths = ["plugins/claude/skills/impl-review/SKILL.md", "plugins/codex/skills/impl-review/SKILL.md", "plugins/cursor/skills/impl-review/SKILL.md"]
+applies_to = ["claude", "codex", "cursor"]

@@ -15,6 +15,7 @@
     "shared/implementation-review.md",
     "shared/implementation-playbooks.md",
     "shared/permanent-test-design.md",
+    "shared/verification-judgment.md",
     "shared/skill/impl-review/SKILL.md",
     "declarations/codex/skills/impl-review/openai.yaml",
     "shared/skill/impl-plan/SKILL.md",
@@ -182,12 +183,12 @@
       "sha256": "6da19e498e179b37c3fff0c5a0754b4d2c2fc373746b39ba2741333d21081339"
     },
     {
-      "id": "root-readme-risk-02ac6e9a5516",
-      "sha256": "0d70405d10cf53308c206afa3c0adfbed4300304eb965415808b260897ba0d92"
+      "id": "root-readme-risk-ef7b8e8c67c9",
+      "sha256": "9ae7e39c66a9c444509488a38194432e2686087d562ae8d5fa4e8508cf0de876"
     },
     {
-      "id": "readme-risk-directed-static-performance-reviewer-3c67aa33aa31",
-      "sha256": "c9b485a9fcd76d06c108da5c7dabac9618554a1aa47990d965cd019ffc87fbec"
+      "id": "readme-risk-directed-static-performance-reviewer-dd6f64e38a9d",
+      "sha256": "ea2d20f3c633f7d15b9a364605e706244e804b24b39e701efd846472839ebf2b"
     },
     {
       "id": "cursor-readme-local-requires-aae0052f5b5a",
@@ -794,16 +795,28 @@
       "sha256": "9487aec627badd787e791beb5bf31076a90aacc49029b0f178996199c91b23d9"
     },
     {
-      "id": "repository-test-qa-route-boundary-ffea1cd6bb6b",
-      "sha256": "e15d667f6a486038c17bfe4a067c8252b2ea406ce3cbc650be8df934f7ecd995"
+      "id": "repository-test-qa-route-boundary-f395ba149d25",
+      "sha256": "e00001eb5eb66673a8391fa7e1672c6126789c3caa94d69670737cc498fc75b7"
     },
     {
       "id": "public-workflow-codex-metadata",
-      "sha256": "9762288ef5e37c1dcc236ac54099ca923042cd2327d6c6d2dfa1d4c9c0290653"
+      "sha256": "9ef24c738665a51d703898db86791004d9a2ba91972719a35a15e0455e50797b"
     },
     {
       "id": "public-workflow-claude-cursor-metadata",
       "sha256": "7397cee63fd3156e03a8d49557885fecfa674fd2921770dc8f7d77a4d7e8faf0"
+    },
+    {
+      "id": "verification-judgment-axes-b196ffdf0caf",
+      "sha256": "5ddad9a5044487ea5fd785945f750da15b32ef86a877dee7b637694740043293"
+    },
+    {
+      "id": "verification-judgment-mutation-bea420e31645",
+      "sha256": "acb0a6eae2d6ffc1d95f20f282c54581106d0d6489827c1ead2034eeb3a8ab77"
+    },
+    {
+      "id": "verification-judgment-scope-b69627bc3305",
+      "sha256": "31fde4d5ecf776a0aaacb438206d5611efbe14b3ae3c6c7ea704274bc3205967"
     },
     {
       "id": "explain-code-document",
@@ -880,6 +893,26 @@
     {
       "id": "plan-align-codex-invocation",
       "sha256": "5f2c2c453e1197e3d8c6fe1940afdb46f87f9ff619eef18da44650c5e3a0fb80"
+    },
+    {
+      "id": "impl-review-verification-review-ce79868d1ee5",
+      "sha256": "4ae9b3dfa61587f60defef16cfc06c9aea143785d3ac5d92417a18993c829c57"
+    },
+    {
+      "id": "impl-review-specialist-review-a48d9c6c289b",
+      "sha256": "d7b85bec7bb71d1913e51cd201b8f9a02685abe0d5f081fb8bad21f08e77fc27"
+    },
+    {
+      "id": "impl-review-read-only-2b6d5070e34f",
+      "sha256": "1fbb08f50eace907260d0363ba0a845c3209df1d9c54bfb68cea58b83344efef"
+    },
+    {
+      "id": "impl-review-verification-is-parent-owned-coverage",
+      "sha256": "006b1089d406ad83c6846ed90d61334d976d04851dbafbb467cdac5f158313ff"
+    },
+    {
+      "id": "impl-review-verification-is-parent-owned-validity",
+      "sha256": "d516ddf7a5142c0edfedeb3065de9ce62750a14126e5f5c2dd6f37439e99e0b8"
     },
     {
       "id": "shared-researcher-retained-e9f44941dc1d",
@@ -1546,10 +1579,6 @@
       "sha256": "6e5a4af7d9b1efdf77866cd15939df203d41fd3d3903e2843bc2ff76c1ea9e6e"
     },
     {
-      "id": "impl-lead-verification-gate-mutation-applicability-fae57abd5ed0",
-      "sha256": "405de0cfa7837099f1b826209b13fa6837dd04206a788f474ce543cf1332a8da"
-    },
-    {
       "id": "impl-lead-final-verification-a7bdf3865161",
       "sha256": "17545ee000dd451829b14db95b6d580198a2bef9f8037a8867e9d2e8e3cd3af1"
     },
@@ -1614,10 +1643,6 @@
       "sha256": "490d77c8d96591f95e5ff09bd4ad44e80c2961bc0edb61ffd3d84940dd2a8e7e"
     },
     {
-      "id": "impl-lead-verification-gate-variant-directions-12eb6710857e",
-      "sha256": "d6cfb0a89b6c7c778ee8a12c5dd542832e2f451128e11719ad333a5bf7767a5e"
-    },
-    {
       "id": "impl-lead-verification-gate-variant-identity-3efa940494d9",
       "sha256": "f0e5b8da1dcff93573bd90636edd1c22b3a27eec5e3f5b99be0de7d54b34f30a"
     },
@@ -1674,8 +1699,8 @@
       "sha256": "91b78c4fdcbe724b26e66710b6edb8fb7312413e8f64789abf24ec9198ca814f"
     },
     {
-      "id": "impl-lead-playbook-evidence-06e6ecf1ebb9",
-      "sha256": "7d6b9cb666fa7bd838b323e1e76cd4c881388e040842fbce3f5584a46d03d753"
+      "id": "impl-lead-playbook-evidence-7614165a3c81",
+      "sha256": "4c6d08e6a1d2e2e52832e4057b16a397807475325e731f10fb9475e92c17dba3"
     },
     {
       "id": "permanent-test-design-6914b72c2857",
@@ -1686,8 +1711,8 @@
       "sha256": "af07eb06b107864c85caf082a09deab8c862c12808552093f2cfbce9cc7db9f3"
     },
     {
-      "id": "impl-lead-verify-test-design-ee60bc274ebe",
-      "sha256": "345e0eb32bedc193c88f0876493c6e3f2807ab12dd2a506119715196d137be0e"
+      "id": "impl-lead-verify-test-design-eb24d2873e30",
+      "sha256": "aebd78012f3a1003a5157dd2b9d106bbd934f79101749fd205d5b0067aa73ab5"
     },
     {
       "id": "impl-plan-method-document",
@@ -2041,6 +2066,36 @@
       "kind": "span",
       "id": "permanent-test-design",
       "path": "shared/permanent-test-design.md"
+    },
+    {
+      "kind": "span",
+      "id": "verification-judgment-axes",
+      "path": "shared/verification-judgment.md"
+    },
+    {
+      "kind": "span",
+      "id": "verification-judgment-mutation",
+      "path": "shared/verification-judgment.md"
+    },
+    {
+      "kind": "span",
+      "id": "verification-judgment-scope",
+      "path": "shared/verification-judgment.md"
+    },
+    {
+      "kind": "span",
+      "id": "impl-review-verification-review",
+      "path": "shared/skill/impl-review/SKILL.md"
+    },
+    {
+      "kind": "span",
+      "id": "impl-review-specialist-review",
+      "path": "shared/skill/impl-review/SKILL.md"
+    },
+    {
+      "kind": "span",
+      "id": "impl-review-read-only",
+      "path": "shared/skill/impl-review/SKILL.md"
     },
     {
       "kind": "span",
