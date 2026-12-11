@@ -13,6 +13,7 @@
     "contracts/visualize-that.toml",
     "shared/VERSION",
     "shared/implementation-review.md",
+    "shared/implementation-playbooks.md",
     "shared/skill/impl-review/SKILL.md",
     "declarations/codex/skills/impl-review/openai.yaml",
     "shared/skill/impl-plan/SKILL.md",
@@ -1034,7 +1035,7 @@
     },
     {
       "id": "implementer-applicable-test-behavior",
-      "sha256": "217ec477bcb52d050fd3465fba58eb2660c3a54d50d8eb9dd67bc9ffb782d5ca"
+      "sha256": "5094868aab01ebbd9f78184b578e007cf5df0aad2dfbb3685f5d780f03f81988"
     },
     {
       "id": "focused-implementer-tier",
@@ -1717,6 +1718,22 @@
       "sha256": "4d5045fd28a27bf20516fb12827e24d7dc5f9f7ad5287b88ac00048668cd821b"
     },
     {
+      "id": "implementation-playbook-catalog-e1e18bde51b6",
+      "sha256": "5736a79ddf9cacd50c4fedd79e68c753641ece2eb73c18ab450077720e2dd97c"
+    },
+    {
+      "id": "implementation-playbook-bug-fix-tdd-5ffa22b545a5",
+      "sha256": "9ff7947bc03ff7c3ebd55cdbe7d8a133b24181b86e244f245285c20f43518389"
+    },
+    {
+      "id": "impl-lead-playbook-handoff-b2f299e09c4c",
+      "sha256": "91b78c4fdcbe724b26e66710b6edb8fb7312413e8f64789abf24ec9198ca814f"
+    },
+    {
+      "id": "impl-lead-playbook-evidence-06e6ecf1ebb9",
+      "sha256": "7d6b9cb666fa7bd838b323e1e76cd4c881388e040842fbce3f5584a46d03d753"
+    },
+    {
       "id": "impl-plan-method-document",
       "sha256": "5f611cce57a15d26451e9608d2ba65b19843128a4ff4a7a7e1d378f8dea71fdd"
     },
@@ -1759,6 +1776,10 @@
     {
       "id": "impl-plan-rmo-before-partition",
       "sha256": "61be52ff7ed4d335b67056d1ecbaa94770fb419e0f63f3a6772b20fbfcb48c58"
+    },
+    {
+      "id": "impl-plan-playbook-selection-f1052c594b8b",
+      "sha256": "f6c66327ab1cbf8e433d71360ceb6b89bcbbbdc71b13378c48dc212edc208690"
     },
     {
       "id": "destination-selection-document",
@@ -2052,7 +2073,22 @@
   "declarations": [
     {
       "kind": "span",
+      "id": "implementation-playbook-catalog",
+      "path": "shared/implementation-playbooks.md"
+    },
+    {
+      "kind": "span",
+      "id": "implementation-playbook-bug-fix-tdd",
+      "path": "shared/implementation-playbooks.md"
+    },
+    {
+      "kind": "span",
       "id": "impl-plan-unit-data",
+      "path": "shared/skill/impl-plan/SKILL.md"
+    },
+    {
+      "kind": "span",
+      "id": "impl-plan-playbook-selection",
       "path": "shared/skill/impl-plan/SKILL.md"
     },
     {
@@ -3067,6 +3103,11 @@
     },
     {
       "kind": "span",
+      "id": "impl-lead-playbook-handoff",
+      "path": "shared/skill/impl-lead/references/execution.md"
+    },
+    {
+      "kind": "span",
       "id": "impl-lead-monitoring",
       "path": "shared/skill/impl-lead/references/execution.md"
     },
@@ -3078,6 +3119,11 @@
     {
       "kind": "span",
       "id": "impl-lead-verification-gate-applicability",
+      "path": "shared/skill/impl-lead/references/verification-gate.md"
+    },
+    {
+      "kind": "span",
+      "id": "impl-lead-playbook-evidence",
       "path": "shared/skill/impl-lead/references/verification-gate.md"
     },
     {

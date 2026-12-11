@@ -23,6 +23,7 @@ description: >-
 
 実装対象の委譲文書がある場合は、その内容を受け取る。名前・書式だけで有効と判断せず、元プランとの対応、Unit Data、担当・引継ぎ・順序・検証と前提の不足を確認する。
 通常の Plan / request / established direction から実装する場合で委譲計画がまだないときだけ、`../impl-plan/SKILL.md` の計画責務を利用して委譲文書を用意する。実装を依頼する input authority がある場合は、その範囲で計画から実行へ進める。
+選択済み Playbook の適用と、Playbook を記載していない既存計画の扱いは `references/execution.md` に従う。
 impl-plan 単独の呼び出しは文書を返して終了する。文書の存在や種類から実行許可を導かず、毎回固定の追加承認も要求しない。
 
 Unit Data の正本は `../impl-plan/SKILL.md` である。親は準備済み委譲計画の分解・担当・引継ぎ方針を保持し、無条件に Unit Design や委譲計画を作り直さない。
@@ -86,7 +87,7 @@ accepted Unit は reopen、amend、renormalize しない。Final Correction Unit
 
 Final Correction Unit の8 fieldは既存 boundary と failure evidence から一意に導出する。`id` は run 内一意、`purpose` は具体的な failure の局所解消、`acceptance_criteria` は failure observation の解消を証明する observable postcondition、`scope` は owner Unit の既存 `scope.change` 内、`implementation_freedom` は局所的な実装方法、`constraints` は owner Unit と input authority から継承する制約、`depends_on` は owner Unit への semantic dependency と全 accepted commit を含む selected execution tip の repository precondition、`verification` は確定済みの focused verification と run-wide final verification とする。Final Correction Unit 自体の accept / revert boundary は新しい correction commit とする。
 
-Final Correction Unit は同じ run で1つだけ構成できる。fresh `focused-implementer` が実装し、通常の Unit Lifecycle に従って applicable Gate を通した後に親が新しい commit として固定する。accepted 後に run-wide final verification を再実行し、`passed` でなければ新しい Final Correction Unit を連鎖させず `stop-incomplete` とする。8条件の一つでも満たさない failure も `stop-incomplete` とする。
+Final Correction Unit は同じ run で1つだけ構成できる。親が correction の主目的に合う Playbook を `../../references/implementation-playbooks.md` から一つ選ぶ。fresh `focused-implementer` がその Playbook で実装し、通常の Unit Lifecycle に従って applicable Gate を通した後に親が新しい commit として固定する。accepted 後に run-wide final verification を再実行し、`passed` でなければ新しい Final Correction Unit を連鎖させず `stop-incomplete` とする。8条件の一つでも満たさない failure も `stop-incomplete` とする。
 
 final verification が Green の場合だけ、run-owned route では `references/run-owned-lifecycle.md` により integration と cleanup eligibility を別々に裁定し、Human 指定 route では明示された ownership / authority の内側だけで closeout する。external Action がある場合は `../../references/external-effects.md` を適用する。
 

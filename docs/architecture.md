@@ -244,6 +244,12 @@ impl-lead が dispatch と monitoring を担い、各 Unit を Implementation �
 初回実装・修正・再試行は fresh が既定で、引き継ぎにくい現在の状態を保持する必要と理由があるときだけ continuation を選ぶ。親が実行時の根拠と現在の状態を引き継ぎ、受け入れを裁定する。
 Verification Gate は通常の検証で証拠が足りないときに保証に応じた一時検証を選ぶ。検出事項は合意済み保証との関係から裁定し、範囲の不足の可能性や範囲外の問題は根拠付きで完了報告する。
 
+### Work Unit Playbooks
+
+impl-plan は WU を具体化する際に主目的に沿った Playbook を一つ選び、8 field はそのまま引き継ぎ情報に選択を記す。impl-lead は実装時に短い指示を適用し、修正・再試行にも渡す。未記載の計画は共通規則で実行できる。Bug Fix の TDD は再現テストの実用性と修正前後の代替証拠に照らして適用し、Verification Gate は合意済み保証の証拠で受入を裁定する。
+
+短い作業別の方向付けという設計は Lauren Tan の [pstack Playbooks（MIT）](https://github.com/cursor/plugins/tree/8b41f6814e682e6c9614ab8537724a0dc72bdc3a/pstack/skills/poteto-mode/playbooks) に着想を得た。指示文は Tugite の WU と受入境界に合わせて独自に記述した。
+
 ### explain-code と review-propose
 
 `explain-code` はコードを主な根拠に一つの適応的 Local Model を構築し、Human へ対象機能の全体像、処理の流れ、実際のコード実行フロー、各処理の意味・条件・副作用を全体から詳細へ説明する。

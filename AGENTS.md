@@ -74,7 +74,7 @@ agent の正本は `shared/agents/`、各 runtime の exact inventory は reposi
 
 ## テスト指針
 
-Red、Green、Refactor の順で進めます。Python test を追加する場合は `unittest` を使い、実装詳細ではなく観測可能な
+Red、Green、Refactor の順で進めます。impl-lead で Bug Fix Playbook を適用する場合の例外は `shared/implementation-playbooks.md` を参照します。Python test を追加する場合は `unittest` を使い、実装詳細ではなく観測可能な
 CLI の振る舞いを記述します。repository の inventory、frontmatter、declaration scalar、retired path は Gunte contract で確認し、
 生成、projection、serialization、byte drift を別のテストで再実装しません。関連する振る舞いと失敗経路を保護し、
 数値による coverage 基準は設けません。

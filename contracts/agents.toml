@@ -313,7 +313,8 @@ kind = "occurrences"
 pattern = '''Acceptance Criteria、constraints、public contract、明示された risk から、current Unit に applicable な正常、境界、異常、failure path を
 実装前に確認します。
 
-observable な code behavior を持つ変更では、すべての類型を機械的に test 化せず、Unit の受入判断を変え得る behavior を Red → Green → Refactor で
+handoff に Playbook があれば、その短い指示を担当範囲内で適用します。Bug Fix では引き継いだ TDD 適用条件に従い、再現テストが実用的でなく十分な代替証拠を得られるときは理由と修正前後の証拠を返します。
+それ以外の observable な code behavior を持つ変更では、すべての類型を機械的に test 化せず、Unit の受入判断を変え得る behavior を Red → Green → Refactor で
 実装します。test は private API、incidental call order、現在の実装手順を仕様として固定せず、外部から観測可能な behavior を確認します。'''
 count = 1
 paths = [
